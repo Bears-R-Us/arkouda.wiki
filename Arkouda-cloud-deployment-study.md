@@ -3,7 +3,7 @@
 Investigate the possibility of deploying Arkouda within a cloud environment, roughly defined as follows:
 
 1. Packaging of applications within containers, starting with Docker images
-2. Deployment via an orchestrator such as Kubernetes
+2. Deployment on Kubernetes w/ all containers and pods exclusively using the Kubernetes scheduler 
 3. Support for multi-locale deployments either via 2..n dockers or a custom Kubernetes operator
 4. Networking via GASNet over infiniband
 
@@ -16,4 +16,14 @@ Deploying Arkouda within a Kubernetes/Docker-based environment ideally will feat
 
 **Arkouda Containerization**
 
-The Arkouda server Docker image extends the 
+The Arkouda [server docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-docker) extends the Chapel [GASNet smp](https://hub.docker.com/r/chapel/chapel-gasnet/) image for prototyping purposes. An important detail within the Dockerfile is the following:
+
+```
+RUN export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
+WORKDIR $CHPL_HOME
+RUN touch third-party/gasnet/Makefile
+RUN make -j
+```
+
+Without this set of entries a timing precision error was thrown by the Arkouda server upon deployment to Kubernetes.
+
