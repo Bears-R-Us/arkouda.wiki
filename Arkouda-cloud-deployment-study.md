@@ -76,3 +76,7 @@ In this example, the Arkouda server is deployed to the arkouda namespace.
 
 The Arkouda client can be deployed on Kubernetes as a [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-client-docker) as part of another deployment or via a pip install within a Jupyter notebook environment such as [Jupyterhub](https://jupyter.org/hub).
 
+**Initial Integration Testing on Kubernetes**
+
+The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda server deployment coupled with a pip install of the Arkouda client within a Dask Jupyterhub deployment.
+
