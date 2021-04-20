@@ -27,3 +27,33 @@ RUN make -j
 
 Without this set of entries a timing precision error was thrown by the Arkouda server upon deployment to Kubernetes.
 
+**Arkouda Server Kubernetes Deployment: Helm Chart**
+
+The Arouda Server is deployed as a Docker container on Kubernetes via a [Helm Chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/arkouda-server-chart). The [values.yaml](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-chart/values.yaml) file encapsulates cluster-specific config parameters:
+
+```
+######################## Pod Settings ########################
+
+releaseVersion: 0.0.5
+imagePullPolicy: IfNotPresent
+numServers: 1
+
+################ Arkouda Server Configuration ################
+
+server: 
+  host: 0.0.0.0
+  port: 5555
+  numLocales: 1
+  authenticate: false
+  verbose: false
+  memTrack: true
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+```
+
