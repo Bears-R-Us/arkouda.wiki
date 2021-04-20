@@ -57,3 +57,7 @@ server:
 
 ```
 
+**Arkouda Client Kubernetes Deployment: Docker or pip Install**
+
+The Arkouda client can be deployed on Kubernetes as a [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-client-docker) as part of another deployment or via a pip install within a Jupyter notebook environment such as [Jupyterhub](https://jupyter.org/hub).
+
