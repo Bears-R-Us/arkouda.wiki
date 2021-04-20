@@ -24,8 +24,15 @@ WORKDIR $CHPL_HOME
 RUN touch third-party/gasnet/Makefile
 RUN make -j
 ```
-
 Without this set of entries a timing precision error was thrown by the Arkouda server upon deployment to Kubernetes.
+
+The Arkouda server docker build command is as follows;
+
+```
+docker build -f arkouda-server-docker -t hokiegeek2/arkouda-server:0.0.1
+```
+
+The Arkouda server docker image for this study is located [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-server).
 
 **Arkouda Server Kubernetes Deployment: Helm Chart**
 
@@ -56,6 +63,14 @@ server:
       memory: 256Mi
 
 ```
+
+An example helm install command from the Arkouda project root directory is as follows:
+
+```
+helm install -n arkouda arkouda-server arkouda-server-chart/
+```
+
+In this example, the Arkouda server is deployed to the arkouda namespace.
 
 **Arkouda Client Kubernetes Deployment: Docker or pip Install**
 
