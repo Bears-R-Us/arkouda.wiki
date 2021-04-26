@@ -80,4 +80,6 @@ The Arkouda client can be deployed on Kubernetes as a [Docker container](https:/
 
 The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda server deployment coupled with a pip install of the Arkouda client within a Dask Jupyterhub deployment.
 
-https://user-images.githubusercontent.com/10785153/116131275-2f14d180-a69a-11eb-9ee9-17c70ae75aeb.png![](https://user-images.githubusercontent.com/10785153/116131275-2f14d180-a69a-11eb-9ee9-17c70ae75aeb.png)
+![](https://user-images.githubusercontent.com/10785153/116131275-2f14d180-a69a-11eb-9ee9-17c70ae75aeb.png)
+
+![](https://user-images.githubusercontent.com/10785153/116131317-3e941a80-a69a-11eb-9a7e-18d0fcd3db42.png)
