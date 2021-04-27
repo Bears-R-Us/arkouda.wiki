@@ -83,3 +83,8 @@ The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda s
 ![](https://user-images.githubusercontent.com/10785153/116131275-2f14d180-a69a-11eb-9ee9-17c70ae75aeb.png)
 
 ![](https://user-images.githubusercontent.com/10785153/116131317-3e941a80-a69a-11eb-9a7e-18d0fcd3db42.png)
+
+
+**Alternative Scheduler**
+
+[Slurm](https://slurm.schedmd.com/documentation.html) is normally the choice to schedule locales in multi-locale Arkouda deployments where there's 1 locale per host. Replacing Slurm with Kubernetes to schedule a multi-local Arkouda cluster would enable a single orchestrator/scheduler for HPC as well as microservices workflows. Another possibility would be to launch a job in Kubernetes which uses the [GASNET S spawner over udp](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) to launch the locales. In such a scenario, Kubernetes would register the required compute.
