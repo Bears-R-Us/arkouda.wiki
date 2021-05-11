@@ -4,4 +4,4 @@ Welcome to the arkouda wiki!
 
 [Arkouda Cloud Deployment Study](https://github.com/mhmerrill/arkouda/wiki/Arkouda-Cloud-Deployment-Study)
 
-[String pdarrays in Symbol Table Design Discussion Notes](https://github.com/mhmerrill/arkouda/wiki/String-pdarrays-in-Symbol-Table-Design-Discussion---Notes)
+[String pdarrays in Symbol Table design discussion/notes](https://github.com/mhmerrill/arkouda/wiki/String-pdarrays-in-Symbol-Table-Design-Discussion---Notes)
