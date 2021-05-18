@@ -1,4 +1,3 @@
-# Arkouda Weekly Algorithms Meeting
 Weekly walk through of arkouda algorithms and source code open to anyone wanting to attend
 
 Time:<br/> 
