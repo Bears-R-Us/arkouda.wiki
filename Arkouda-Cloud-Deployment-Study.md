@@ -145,3 +145,12 @@ Arkouda client view:
 
 Arkouda server view:
 ![](https://user-images.githubusercontent.com/10785153/119047777-58b8d400-b98c-11eb-9027-e0994b7e46c0.png)
+
+_Multi-Locale, Multi-Host Arkouda Docker_
+
+
+
+The docker image is built as follows:
+```
+docker build -f no-slurm-arkouda-server --build-arg GASNET_MASTERIP='<master/launch host>' --build-arg SSH_SERVERS='<space-delimited list of desired hosts' --network host -t hokiegeek2/arkouda-server-no-slurm:0.0.5 .
+```
