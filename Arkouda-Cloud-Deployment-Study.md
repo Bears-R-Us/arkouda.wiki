@@ -141,7 +141,7 @@ Arkouda is launched in the standard way:
 ```
 
 Arkouda client view:
-https://user-images.githubusercontent.com/10785153/119047149-8c472e80-b98b-11eb-8fed-6264af66af43.png
+![](https://user-images.githubusercontent.com/10785153/119047149-8c472e80-b98b-11eb-8fed-6264af66af43.png)
 
 Arkouda server view:
-https://user-images.githubusercontent.com/10785153/119047777-58b8d400-b98c-11eb-9027-e0994b7e46c0.png
+![](https://user-images.githubusercontent.com/10785153/119047777-58b8d400-b98c-11eb-9027-e0994b7e46c0.png)
