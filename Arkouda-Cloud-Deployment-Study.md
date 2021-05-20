@@ -148,11 +148,9 @@ Arkouda server view:
 
 _Multi-Locale, Multi-Host Arkouda Docker_
 
-The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due to the extensive customization required to launch this configuration.
+The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due some customization required to launch this configuration of Arkouda. Specifically, the GASNET_MASTERIP and the master SSH_SERVERS hostname must be passed into the image buld configuration to enable the check-zmq make target. 
 
-
-
-The docker image is built as follows:
+Consequently, the docker image is built as follows:
 ```
 docker build -f no-slurm-arkouda-server --build-arg GASNET_MASTERIP='<master/launch host>' --build-arg SSH_SERVERS='<space-delimited list of desired hosts' --network host -t hokiegeek2/arkouda-server-no-slurm:0.0.5 .
 ```
