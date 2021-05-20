@@ -13,8 +13,7 @@ All artifacts from this study in the [arkouda-cloud](https://github.com/hokiegee
 
 Deploying Arkouda within a Kubernetes/Docker-based environment ideally will feature the Arkouda server deployed as a StatefulSet or ReplicaSet of 1..n pods and a pip install of the Arkouda client in a Jupyter notebook environment like Jupyterhub.
 
-
-**Arkouda Containerization**
+**Single-Host Arkouda Containerization**
 
 The Arkouda [server docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-docker) extends the Chapel [GASNet smp](https://hub.docker.com/r/chapel/chapel-gasnet/) image for prototyping purposes. An important detail within the Dockerfile is the following:
 
@@ -76,15 +75,39 @@ In this example, the Arkouda server is deployed to the arkouda namespace.
 
 The Arkouda client can be deployed on Kubernetes as a [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-client-docker) as part of another deployment or via a pip install within a Jupyter notebook environment such as [Jupyterhub](https://jupyter.org/hub).
 
-**Initial Integration Testing on Kubernetes**
+**Initial Deployment of Arkouda on Kubernetes**
 
-The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda server deployment coupled with a pip install of the Arkouda client within a Dask Jupyterhub deployment.
+The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda server Docker deployment coupled with a pip install of the Arkouda client within a Dask Jupyterhub deployment.
 
 ![](https://user-images.githubusercontent.com/10785153/116131275-2f14d180-a69a-11eb-9ee9-17c70ae75aeb.png)
 
 ![](https://user-images.githubusercontent.com/10785153/116131317-3e941a80-a69a-11eb-9a7e-18d0fcd3db42.png)
 
+While this provided a proof-of-concept of deploying dockerized Arkouda on Kubernetes, a key issue is that this represents a single locale Arkouda deployment and therefore does not leverage the horizontal scalability built into Arkouda via it's Chapel foundation. Consequently, an alternative Docker image is needed that enables multi-locale deployments. Ideally, a dockerized, multi-locale would utilize the Kubernetes scheduler--either wholly or in part--so that the entire Arkouda client-server stack can be deployed on Kubernetes.
+
+**Multi-locale Arkouda on Kubernetes: The Requirements**
+
+In order to deploy multi-locale Arkouda on Kubernetes, the following tech elements are required:
+
+1. Multi-locale, multi-host Docker--an image that enables launching of Arkouda across multiple locales deployed on multiple hosts
+2. Non-smp COMM_SUBSTRATE--A GASNET comm substrate is needed to enable comms across multiple hosts
+3. Helm launch of arkouda_server--a Helm chart for deploying the Arkouda docker with arkouda_server in multi-locale mode
+
+In addition, it would be preferable to schedule multi-host, multi-locale Arkouda via Kubernetes for locale 0/arkouda_server daemon as well as all remaining locales to leverage the Kubernetes metrics, monitoring, and lifecycle management capabilities for the entire Arkouda server runtime. 
+
+**Multi-locale, Multi-host Arkouda Docker Image**
+
+As detailed above, the initial Arkouda Kubernetes deployment features a [docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-docker) that extends the Chapel gasnet smp [image](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile). Since this image uses the smp [COMM_SUBSTRATE](https://chapel-lang.org/docs/usingchapel/multilocale.html), it simply simulates a multi-locale, multi-host Arkouda deployment on a single host. 
+
+A Docker image that enables a multi-locale, multi-host ideally will support an Arkouda Kubernetes deployment where all locales are deployed within Docker containers. Consequently, the GASNET configuration for such an image would specify the following:
+
+1. platform-agnostic COMM_SUBSTRATE
+2. spawner that integrates with the Kubernetes scheduler
+
+
+
 
 **Alternative Scheduler**
 
 [Slurm](https://slurm.schedmd.com/documentation.html) is normally the choice to schedule locales in multi-locale Arkouda deployments where there's 1 locale per host. Replacing Slurm with Kubernetes to schedule a multi-local Arkouda cluster would enable a single orchestrator/scheduler for HPC as well as microservices workflows. Another possibility would be to launch a job in Kubernetes which uses the [GASNET S spawner over udp](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) to launch the locales. In such a scenario, Kubernetes would register the required compute.
+
