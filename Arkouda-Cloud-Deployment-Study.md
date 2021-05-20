@@ -104,10 +104,38 @@ A Docker image that enables a multi-locale, multi-host ideally will support an A
 1. platform-agnostic COMM_SUBSTRATE
 2. spawner that integrates with the Kubernetes scheduler
 
-
-
-
 **Alternative Scheduler**
 
 [Slurm](https://slurm.schedmd.com/documentation.html) is normally the choice to schedule locales in multi-locale Arkouda deployments where there's 1 locale per host. Replacing Slurm with Kubernetes to schedule a multi-local Arkouda cluster would enable a single orchestrator/scheduler for HPC as well as microservices workflows. Another possibility would be to launch a job in Kubernetes which uses the [GASNET S spawner over udp](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) to launch the locales. In such a scenario, Kubernetes would register the required compute.
 
+_Initial Approach to Non-Slurm, Multilocale Arkouda_
+
+To simplify the problem space, a bare-metal multi-locale, multi-host, non-slurm deployment was studied. A combination of the [udp COMM_SUBSTRATE](https://chapel-lang.org/docs/platforms/udp.html#using-udp) and SSH GASNET_SPAWNFN was studied given that (1) udp is platform-agnostic (2) udp enables a non-Slurm launcher (amudprun) and (3) the generic SSH spawner can be used. 
+
+Building Arkouda to enable udp-amudprun-ssh, baremetal deployment is as follows:
+```
+tar xvf chapel-1.23.0.tar.gz 
+cd chapel-1.23.0/
+
+source util/quickstart/setchplenv.bash
+export CHPL_COMM_SUBSTRATE=udp
+export CHPL_COMM=gasnet
+export CHPL_LAUNCHER=amudprun #this is actually the default for udp
+export GASNET_SPAWNFN=S
+export SSH_SERVERS=‘space-delimited list of hostnames/ip addresses’
+
+make
+```
+The next step is to scp the resulting arkouda_server and arkouda_server_real files to all hosts specified in SSH_SERVERS. In addition, password-less SSH via certificates for all hosts must be configured to enable communication between the locales. 
+
+The runtime env variables on the Arkodua launch node are as follows:
+```
+GASNET_MASTERIP=<host where Arkouda is launched from>
+GASNET_SPAWNFN=S
+SSH_SERVERS=<space-delimited list of hosts Arkouda is to be deployed to>
+```
+
+Arkouda is launched in the standard way:
+```
+./arkouda_server -nl <desired number of locales>
+```
