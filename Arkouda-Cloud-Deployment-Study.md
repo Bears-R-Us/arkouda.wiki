@@ -128,7 +128,7 @@ make
 ```
 The next step is to scp the resulting arkouda_server and arkouda_server_real files to all hosts specified in SSH_SERVERS. In addition, password-less SSH via certificates for all hosts must be configured to enable communication between the locales. 
 
-The runtime env variables on the Arkodua launch node are as follows:
+The runtime env variables on the Arkouda launch node are as follows:
 ```
 GASNET_MASTERIP=<host where Arkouda is launched from>
 GASNET_SPAWNFN=S
@@ -148,7 +148,7 @@ Arkouda server view:
 
 _Multi-Locale, Multi-Host Arkouda Docker_
 
-The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due some customization required to launch this configuration of Arkouda. Specifically, the GASNET_MASTERIP and the master SSH_SERVERS hostname must be passed into the image buld configuration to enable the check-zmq make target. 
+The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due some customization required to launch this configuration of Arkouda. Specifically, the GASNET_MASTERIP and the master SSH_SERVERS hostname must be passed into the image build configuration to enable the check-zmq make target. 
 
 Consequently, the docker image is built as follows:
 ```
@@ -159,3 +159,8 @@ The corresponding container is started as follows:
 ```
 docker run -it --rm --network host hokiegeek2/arkouda-server-no-slurm:0.0.5
 ```
+
+_Arkouda on Kubernetes_
+
+The initial version of multi-locale Arkouda on Kubernetes uses a [Helm chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-arkouda-server-chart) that deploys the arkouda_server-locale0 process within the [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) discussed above. The locales 1..n are launched as native Chapel processes via a combination of the [udp](https://chapel-lang.org/docs/platforms/udp.html#using-udp) [CHPL_COMM_SUBSTRATE](https://chapel-lang.org/docs/usingchapel/multilocale.html#set-comm-conduit), amudprun CHPL_LAUNCHER, and S GASNET_SPAWNFN spawner:
+
