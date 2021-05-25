@@ -159,6 +159,14 @@ The corresponding container is started as follows:
 ```
 docker run -it --rm --network host hokiegeek2/arkouda-server-no-slurm:0.0.5
 ```
+The arkouda_server-locale0 process is started in the Docker container:
+
+![](https://user-images.githubusercontent.com/10785153/119345936-8a20f080-bc67-11eb-923f-6c8f81ab843d.png)
+
+Locales 1..n are started as bare-metal Chapel processes:
+
+![](https://user-images.githubusercontent.com/10785153/119346513-4c709780-bc68-11eb-81ab-6806bdf08f9e.png)
+
 Running docker in host networking mode is required for arkouda_server-locale0 process to launch locales 1..n in a native, bare-metal manner. Launching locales 1..n as Docker containers via custom GASNET spawner is currently being studied as of 20210525.
 
 _Arkouda on Kubernetes_
