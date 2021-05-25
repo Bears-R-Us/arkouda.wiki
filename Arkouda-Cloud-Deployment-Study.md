@@ -148,7 +148,7 @@ Arkouda server view:
 
 _Multi-Locale, Multi-Host Arkouda Docker_
 
-The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due some customization required to launch this configuration of Arkouda. Specifically, the GASNET_MASTERIP and the master SSH_SERVERS hostname must be passed into the image build configuration to enable the check-zmq make target. 
+The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) is modeled after the Chapel base [Dockerfile](https://github.com/chapel-lang/chapel/blob/release/1.24/util/dockerfiles/gasnet-smp/Dockerfile), but does not extend it due some customization required to launch a non-Slurm configuration of Arkouda that uses a combination of the [udp](https://chapel-lang.org/docs/platforms/udp.html#using-udp) [CHPL_COMM_SUBSTRATE](https://chapel-lang.org/docs/usingchapel/multilocale.html#set-comm-conduit), amudprun CHPL_LAUNCHER, and S GASNET_SPAWNFN spawner. Specifically, the GASNET_MASTERIP and the master SSH_SERVERS hostname must be passed into the image build configuration to enable the check-zmq make target with Chapel compiled with the udp CHPL_COMM_SUBSTRATE.
 
 Consequently, the docker image is built as follows:
 ```
@@ -159,11 +159,14 @@ The corresponding container is started as follows:
 ```
 docker run -it --rm --network host hokiegeek2/arkouda-server-no-slurm:0.0.5
 ```
+Running docker in host networking mode is required for arkouda_server-locale0 process to launch locales 1..n in a native, bare-metal manner. Launching locales 1..n as Docker containers via custom GASNET spawner is currently being studied as of 20210525.
 
 _Arkouda on Kubernetes_
 
-The initial version of multi-locale Arkouda on Kubernetes uses a [Helm chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-arkouda-server-chart) that deploys the arkouda_server-locale0 process within the [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) discussed above. The locales 1..n are launched as native Chapel processes via a combination of the [udp](https://chapel-lang.org/docs/platforms/udp.html#using-udp) [CHPL_COMM_SUBSTRATE](https://chapel-lang.org/docs/usingchapel/multilocale.html#set-comm-conduit), amudprun CHPL_LAUNCHER, and S GASNET_SPAWNFN spawner:
+The initial version of multi-locale Arkouda on Kubernetes uses a [Helm chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-arkouda-server-chart) that deploys the arkouda_server-locale0 process within the [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) discussed above. Also as discussed above, locales 1..n are launched as native Chapel processes via a combination of the udp CHPL_COMM_SUBSTRATE, amudprun CHPL_LAUNCHER, and S GASNET_SPAWNFN spawner:
 
 ![](https://user-images.githubusercontent.com/10785153/119384315-8191df80-bc92-11eb-8a14-b1f405137b3c.png)
 
 ![](https://user-images.githubusercontent.com/10785153/119384380-9f5f4480-bc92-11eb-9e96-3fdbed548f3d.png)
+
+Analogous to the Docker-bare metal deployment discussed above, the initial Arkouda on Kubernetes deployment requires the arkouda_server-locale0 pod to be deployed in host networking mode. Alternatives that would obviate the need for host networking are currently being studied as of 20210525.
