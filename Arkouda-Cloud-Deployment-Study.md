@@ -177,4 +177,9 @@ The initial version of multi-locale Arkouda on Kubernetes uses a [Helm chart](ht
 
 ![](https://user-images.githubusercontent.com/10785153/119384380-9f5f4480-bc92-11eb-9e96-3fdbed548f3d.png)
 
+The helm chart is deployed as follows:
+```
+helm install arkouda -n arkouda multilocale-arkouda-server-chart/
+```
+
 Analogous to the Docker-bare metal deployment discussed above, the initial Arkouda on Kubernetes deployment requires the arkouda_server-locale0 pod to be deployed in host networking mode. Alternatives that would obviate the need for host networking are currently being studied as of 20210525.
