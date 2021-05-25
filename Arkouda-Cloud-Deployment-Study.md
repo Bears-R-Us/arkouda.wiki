@@ -164,3 +164,6 @@ _Arkouda on Kubernetes_
 
 The initial version of multi-locale Arkouda on Kubernetes uses a [Helm chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-arkouda-server-chart) that deploys the arkouda_server-locale0 process within the [Docker container](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/no-slurm-arkouda-server-docker) discussed above. The locales 1..n are launched as native Chapel processes via a combination of the [udp](https://chapel-lang.org/docs/platforms/udp.html#using-udp) [CHPL_COMM_SUBSTRATE](https://chapel-lang.org/docs/usingchapel/multilocale.html#set-comm-conduit), amudprun CHPL_LAUNCHER, and S GASNET_SPAWNFN spawner:
 
+![](https://user-images.githubusercontent.com/10785153/119384315-8191df80-bc92-11eb-8a14-b1f405137b3c.png)
+
+![](https://user-images.githubusercontent.com/10785153/119384380-9f5f4480-bc92-11eb-9e96-3fdbed548f3d.png)
