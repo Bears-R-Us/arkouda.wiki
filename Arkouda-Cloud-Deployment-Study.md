@@ -152,7 +152,7 @@ The multi-locale, non-slurm [Dockerfile](https://github.com/hokiegeek2/arkouda/b
 
 Consequently, the docker image is built as follows:
 ```
-docker build -f no-slurm-arkouda-server --build-arg GASNET_MASTERIP='<master/launch host>' --build-arg SSH_SERVERS='<space-delimited list of desired hosts' --network host -t hokiegeek2/arkouda-server-no-slurm:0.0.5 .
+docker build -f no-slurm-arkouda-server --build-arg GASNET_MASTERIP='<master/launch host>' --build-arg SSH_SERVERS='<master/launch host' --network host -t hokiegeek2/arkouda-server-no-slurm:0.0.5 .
 ```
 
 The corresponding container is started as follows:
