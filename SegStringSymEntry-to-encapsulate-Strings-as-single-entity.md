@@ -1,3 +1,5 @@
+# WARNING:DRAFT
+
 This is one of the implementation approaches outlined in [String pdarrays in Symbol Table Design Discussion Notes](https://github.com/Bears-R-Us/arkouda/wiki/String-pdarrays-in-Symbol-Table-Design-Discussion---Notes)
 
 ## Approach details
