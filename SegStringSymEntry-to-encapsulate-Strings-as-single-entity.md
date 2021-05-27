@@ -10,6 +10,9 @@ This is one of the implementation approaches outlined in [String pdarrays in Sym
 Since SymEntry is really a template for 4 different typed values of SymEntry we already have different types of SymEntries in the Symbol Table.  Conceptually this adds to that design by including a fifth, albeit more complex, entry: SegStringSymEntry.  It extends `GenSymEntry` just like SymEntry does and includes a conversion utility for casting to its specific type.
 
 ## Design details
+
+***
+
 There were a few common patterns that emerged during the implementation & design for this approach.
 
 ### Construction & Access
@@ -26,6 +29,9 @@ Common ways of generating a SegString object fall under these patterns:
 * retrieved from `SymTab` by name/id
 
 I funneled all of these access/construction patterns through factory methods which construct or cast a SegStringSymEntry, put it in the table if it's not there already, and return a SegString concrete object.
+
+### Type Coercion
+Right now GenSymEntry is really acting like an interface for things going into the `SymTab` (i.e.  `Map<String, GenSymEntry>`) and `SymEntry` is acting as a template for SymEntry:int, SymEntry:real, SymEntry:uint8, etc.  As such there is a casting procedure for going from GenSymEntry-> _typed_ SymEntry for the primitive types.  For complex types I had to add another type casting procedure `toSegStringSymEntry(gse: borrowed GenSymEntry)`.  We'll likely need to add one for each new complex object we add to the server... there may be a better way to do this, I wasn't sure.  However, coercing/casting from general to specific types happens all over the place.
 
 ### Message passing
 Most of the message passing between the client & server fall into the pattern of:
