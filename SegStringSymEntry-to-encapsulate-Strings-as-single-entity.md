@@ -11,8 +11,6 @@ Since SymEntry is really a template for 4 different typed values of SymEntry we 
 
 ## Design details
 
-***
-
 There were a few common patterns that emerged during the implementation & design for this approach.
 
 ### Construction & Access
