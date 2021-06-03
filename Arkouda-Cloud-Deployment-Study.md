@@ -246,6 +246,14 @@ The arkouda-server Helm chart leverages the arkouda-server the [Docker image](ht
 
 Initial testing used this image for both the arkouda-server and arkouda-locale Helm charts, but a separate Docker image was developed for [arkouda-locale](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-dynamic-arkouda-locale).
 
+The docker builds are as follows:
+```
+# base image covers the Chapel portion 
+docker build --build-arg CHPL_VERSION=1.24.0 -f udp-arkouda-server-base -t hokiegeek2/udp-arkouda-server-base:0.0.1 .
+
+docker build --build-arg CHPL_VERSION='1.23.0' --build-arg SSH_SERVERS=<build ip address> --build-arg GASNET_MASTERIP=<build ip address> --network host -f udp-dynamic-build-arkouda-server -t hokiegeek2/udp-dynamic-arkouda-server:0.0.1 .
+```
+
 The process starts with the Helm installation of 1..n arkouda-locales and arkouda-server:
 ```
 helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
@@ -293,3 +301,4 @@ The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda 
 4. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
 5. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
 6. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
+
