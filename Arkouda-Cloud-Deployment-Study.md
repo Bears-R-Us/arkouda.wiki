@@ -251,7 +251,7 @@ The docker builds are as follows:
 # base image covers the Chapel portion 
 docker build --build-arg CHPL_VERSION=1.24.0 -f udp-arkouda-server-base -t hokiegeek2/udp-arkouda-server-base:0.0.1 .
 
-docker build --build-arg CHPL_VERSION='1.23.0' --build-arg SSH_SERVERS=<build ip address> --build-arg GASNET_MASTERIP=<build ip address> --network host -f udp-dynamic-build-arkouda-server -t hokiegeek2/udp-dynamic-arkouda-server:0.0.1 .
+docker build --network host --build-arg CHPL_VERSION='1.24.0' --build-arg SSH_SERVERS='0.0.0.0' --build-arg GASNET_MASTERIP='0.0.0.0' -f udp-dynamic-arkouda-server -t hokiegeek2/udp-dynamic-arkouda-server:0.0.1 .
 ```
 
 The process starts with the Helm installation of 1..n arkouda-locales and arkouda-server:
