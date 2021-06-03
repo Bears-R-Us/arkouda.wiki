@@ -232,3 +232,17 @@ The pre-allocated locales approach involves the following steps:
 
 _Proof-of-Concept via Manual Configuration_
 
+To test out whether an approach leveraging a stepwise deployment of arkouda-locale pods followed by an arkouda-server pod deployment is viable, two Helm charts were developed:
+
+1. [arkouda-server](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-dynamic-arkouda-server-chart) configures the deployment of a pod containing the arkouda_server-locale0 process
+2. [arkouda-locale](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/multilocale-dynamic-arkouda-locale-chart) configures 1..n pods each containing an environment for launching one of the Arkouda locales 1..n
+
+The arkouda-server Helm chart leverages the arkouda-server the [Docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-dynamic-arkouda-server) that has the following:
+
+1. Chapel configured for the udp via NV CHPL_COMM_SUBSTRATE=udp, CHPL_COMM=gasnet, CHPL_LAUNCHER=amudprun
+2. Arkouda installation including arkouda_server and arkouda_server_real needed to start arkouda_server in multi-locale mode
+3. openssh server for using the GASNET S (SSH) spawner
+4. start-arkouda-server.sh script used to launch the openssh server and then arkouda_server with the configured number of locales
+
+Initial testing used this image for both the arkouda-server and arkouda-locale Helm charts, but a separate Docker image was developed for [arkouda-locale](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-dynamic-arkouda-locale).
+
