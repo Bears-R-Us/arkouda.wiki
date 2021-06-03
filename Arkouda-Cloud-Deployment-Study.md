@@ -273,5 +273,12 @@ The Arkouda python client view shows both configured locales started up correctl
 
 ![](https://user-images.githubusercontent.com/10785153/120643609-61a5ad00-c444-11eb-9bbf-d54d78c01cb2.png)
 
+Again shelling into the arkouda-locale and arkouda-server pods, respectively, shows that each pod contains an arkouda process:
 
+arkouda-server:
 
+![](https://user-images.githubusercontent.com/10785153/120661632-7428e200-c456-11eb-857f-e1aae773fb05.png)
+
+arkouda-locale:
+
+![](https://user-images.githubusercontent.com/10785153/120546376-c669f480-c3bd-11eb-894b-3855600c9075.png)
