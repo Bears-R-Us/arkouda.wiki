@@ -195,3 +195,11 @@ As detailed above, requirement (3) is satisfied by a combination of (1) scheduli
 A very important detail of the initial k8s approach is that, analogous to the Docker-bare metal deployment discussed above, the initial Arkouda on k8s plan requires the arkouda_server-locale0 pod to be deployed in host networking mode. Alternatives that would obviate the need for host networking are currently being studied as of 20210525.
 
 **Revised k8s Deployment Approach: Fulfill Remaining Requirements**
+
+A revised approach was studied that would do the following:
+
+1. Deploy all Arkouda locales in Docker containers
+2. Schedule all Arkouda locales with Kubernetes
+3. Deploy in all Arkouda containers in the Kubernetes control plane
+
+
