@@ -292,4 +292,4 @@ The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda 
 3. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
 4. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
 5. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
-6. Configuration logic that maps locale pods to IB addresses
+6. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
