@@ -202,4 +202,10 @@ A revised approach was studied that would do the following:
 2. Schedule all Arkouda locales with Kubernetes
 3. Deploy in all Arkouda containers in the Kubernetes control plane
 
+To enable the arkouda_server process to launch locales 1..n in Docker containers, two possibilities were investigated: (1) the GASNET [CSPAWN_CMD](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) custom spawner and (2) pre-launching locales 1..n. 
 
+to launch Docker containers via Kubernetes
+2. Deploy Arkouda locales 1..n host containers
+3. Launch arkouda_server-locale0 
+4. Discover the locale 1..n host containers via the k8s API
+5. Launch locales 1..n arkouda_server processes in the host containers
