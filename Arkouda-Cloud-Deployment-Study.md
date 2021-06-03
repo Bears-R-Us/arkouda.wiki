@@ -265,7 +265,7 @@ Similarly,shell into the arkouda-server pod via kubectl to retrieve that pod's i
 
 ![](https://user-images.githubusercontent.com/10785153/120642883-7170c180-c443-11eb-9755-53581b715406.png)
 
-execute the start-arkouda-server.sh shell script and confirm all locales started up correctly:
+Execute the start-arkouda-server.sh shell script and confirm all locales started up correctly:
 
 ![](https://user-images.githubusercontent.com/10785153/120643074-b3016c80-c443-11eb-9fbc-c9b9b166d170.png)
 
