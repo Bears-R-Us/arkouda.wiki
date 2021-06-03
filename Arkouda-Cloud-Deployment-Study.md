@@ -246,3 +246,32 @@ The arkouda-server Helm chart leverages the arkouda-server the [Docker image](ht
 
 Initial testing used this image for both the arkouda-server and arkouda-locale Helm charts, but a separate Docker image was developed for [arkouda-locale](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-dynamic-arkouda-locale).
 
+The process starts with the Helm installation of 1..n arkouda-locales and arkouda-server:
+```
+helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
+helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
+```
+
+The kubectl command is used to confirm successful deployment of the arkouda-locale and arkouda-server pods:
+
+![](https://user-images.githubusercontent.com/10785153/120641673-df1bee00-c441-11eb-90b2-f335a2b7d208.png)
+
+Using the kubectl command to shell into the arkouda-locale pod, retrieve the pod ip address:
+![](https://user-images.githubusercontent.com/10785153/120642207-9add1d80-c442-11eb-8004-713b62f88784.png)
+
+In addition, start the arkouda-locale ssh server to enable launching the arkouda-locale arkouda_server process
+
+Similarly,shell into the arkouda-server pod via kubectl to retrieve that pod's ip address. With the IP addresses corresponding to the arkouda-server and 1...n arkouda-locale pods, configure GASNET_MASTERIP (arkouda-server IP address), SSH_SERVERS (arkouda-server and arkouda-locale pod IP addresses), and NUMLOCALES (total number of arkouda pods):
+
+![](https://user-images.githubusercontent.com/10785153/120642883-7170c180-c443-11eb-9755-53581b715406.png)
+
+execute the start-arkouda-server.sh shell script and confirm all locales started up correctly:
+
+![](https://user-images.githubusercontent.com/10785153/120643074-b3016c80-c443-11eb-9fbc-c9b9b166d170.png)
+
+The Arkouda python client view shows both configured locales started up correctly within Kubernetes:
+
+![](https://user-images.githubusercontent.com/10785153/120643609-61a5ad00-c444-11eb-9bbf-d54d78c01cb2.png)
+
+
+
