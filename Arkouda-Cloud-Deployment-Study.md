@@ -282,3 +282,14 @@ arkouda-server:
 arkouda-locale:
 
 ![](https://user-images.githubusercontent.com/10785153/120546376-c669f480-c3bd-11eb-894b-3855600c9075.png)
+
+**Next Steps for Pure Kubernetes Arkouda Deployment**
+
+The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda deployment--in other words, an Arkouda deployment where all locales are deployed as Docker containers on Kubernetes--is possible. There are a few development, configuration, and testing tasks to convert the manual, stepwise Kubernetes deployment of Arkouda detailed in the proof-of-concept to one-step Helm deployment. 
+
+1. Utility to retrieve the arkouda-locale pod IP addresses from the Kubernetes API. As discussed above, this list of arkouda-locale pod IP's will be combined with the arkouda-server IP address to generate the SSH_SERVERS list.
+2. Utility to generate and set SSH_SERVERS env variable 
+3. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
+4. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
+5. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
+6. Configuration logic that maps locale pods to IB addresses
