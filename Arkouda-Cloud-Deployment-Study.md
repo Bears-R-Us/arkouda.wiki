@@ -261,7 +261,7 @@ Using the kubectl command to shell into the arkouda-locale pod, retrieve the pod
 
 In addition, start the arkouda-locale ssh server to enable launching the arkouda-locale arkouda_server process
 
-Similarly,shell into the arkouda-server pod via kubectl to retrieve that pod's ip address. With the IP addresses corresponding to the arkouda-server and 1...n arkouda-locale pods, configure GASNET_MASTERIP (arkouda-server IP address), SSH_SERVERS (arkouda-server and arkouda-locale pod IP addresses), and NUMLOCALES (total number of arkouda pods):
+Similarly, shell into the arkouda-server pod via kubectl to retrieve that pod's ip address. With the IP addresses corresponding to the arkouda-server and 1...n arkouda-locale pods, configure GASNET_MASTERIP (arkouda-server IP address), SSH_SERVERS (arkouda-server and arkouda-locale pod IP addresses), and NUMLOCALES (total number of arkouda pods):
 
 ![](https://user-images.githubusercontent.com/10785153/120642883-7170c180-c443-11eb-9755-53581b715406.png)
 
