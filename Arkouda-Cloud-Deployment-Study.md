@@ -302,3 +302,26 @@ The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda 
 5. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
 6. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
 
+(1) implemented as a KubernetesDao that queries the Kubernetes API via the Python client:
+
+```
+ubuntu@arkouda-server-6q5h8:/opt/install$ python3
+Python 3.8.5 (default, May 27 2021, 13:30:53) 
+[GCC 9.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import arkouda as ak
+    _         _                   _       
+   / \   _ __| | _____  _   _  __| | __ _ 
+  / _ \ | '__| |/ / _ \| | | |/ _` |/ _` |
+ / ___ \| |  |   < (_) | |_| | (_| | (_| |
+/_/   \_\_|  |_|\_\___/ \__,_|\__,_|\__,_|
+                                          
+
+Client Version: 2020.7.7
+>>> from arkouda.integration import KubernetesDao
+>>> dao = KubernetesDao()
+>>> ips = dao.get_pod_ips(namespace='arkouda', app_name='arkouda-server')
+>>> ips
+['172.17.0.20']
+>>> 
+```
