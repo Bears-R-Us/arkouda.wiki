@@ -325,3 +325,6 @@ Client Version: 2020.7.7
 ['172.17.0.20']
 >>> 
 ```
+
+The dao.get_pod_ips method invocation is wrapped in the [start-arkouda.sh](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/start-arkouda.sh) script
+
