@@ -383,8 +383,7 @@ cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
 
 Mounted in the helm chart as follows:
 
-...
-
+````
 volumeMounts:
   - name: ssh-keys
     mountPath: "/home/ubuntu/ssh-keys"
