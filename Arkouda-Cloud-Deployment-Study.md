@@ -395,3 +395,10 @@ volumes:
     secret:
       secretName: arkouda-ssh 
 ```
+
+(8) Currently consists of two Helm charts that are executed in succession:
+
+```
+helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
+helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
+```
