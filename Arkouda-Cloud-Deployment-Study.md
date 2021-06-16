@@ -297,10 +297,13 @@ The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda 
 
 1. Utility to retrieve the arkouda-locale pod IP addresses from the Kubernetes API. As discussed above, this list of arkouda-locale pod IP's will be combined with the arkouda-server IP address to generate the SSH_SERVERS list.
 2. Utility to generate and set SSH_SERVERS env variable 
-3. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
-4. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
-5. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
-6. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
+3. Kubernetes secret and container mount to load id_rsa/id_rsa.pub needed to SSH between containers
+4. Updated Helm charts to mount id_rsa/id_rsa.pub in .ssh directory via Kubernetes secret
+5. Logic to cat id_rsa.pub and pupulate ~/.ssh/authorized_keys
+6. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
+7. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
+8. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
+9. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
 
 (1) implemented as a KubernetesDao that queries the Kubernetes API via the Python client:
 
@@ -333,3 +336,9 @@ The dao.get_pod_ips method invocation is wrapped in the [start-arkouda.sh](https
 ![](https://user-images.githubusercontent.com/10785153/121936055-327e1e00-cd17-11eb-8100-21d69d9c51e9.png)
 
 ![](https://user-images.githubusercontent.com/10785153/121936110-4295fd80-cd17-11eb-8605-986d5bbfc5ac.png)
+
+(2) and (5) implemented in shell script:
+
+```
+
+```
