@@ -374,3 +374,25 @@ cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
 
 /bin/bash -c -- "while true; do sleep 600; done;"
 ```
+
+(5) Is implemented via the following kubectl command:
+
+```
+
+```
+
+Mounted in the helm chart as follows:
+
+...
+
+volumeMounts:
+  - name: ssh-keys
+    mountPath: "/home/ubuntu/ssh-keys"
+
+...
+
+volumes:              
+  - name: ssh-keys
+    secret:
+      secretName: arkouda-ssh 
+```
