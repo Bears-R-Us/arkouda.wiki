@@ -340,8 +340,7 @@ The dao.get_pod_ips method invocation is wrapped in the [start-arkouda.sh](https
 
 (2), (3) and (4) implemented in shell scripts
 
-For arkouda-server, the openssh server startup and ssh configuration is followed by logic to set the SSH_SERVERS
-env variable and start arkouda_server:
+For [arkouda-server](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/start-arkouda-server.sh), the openssh server startup and ssh configuration is followed by logic to set the SSH_SERVERS env variable and start arkouda_server:
 
 ```
 sudo service ssh start
@@ -360,7 +359,7 @@ export SSH_SERVERS="$MY_IP $LOCALE_IPS"
                  --logLevel=${LOG_LEVEL:-LogLevel.INFO}
 ```
 
-For arkouda-locale, the openssh server startup is followed by ssh configuration and starting a "keep-alive" function that keeps the arkouda-locale container running in order to host the arkouda_server process until the master arkouda_server-locale0 process terminates in the arkouda-server container:
+For [arkouda-locale](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/start-arkouda-locale.sh), the openssh server startup is followed by ssh configuration and starting a "keep-alive" function that keeps the arkouda-locale container running.  in order to host the arkouda_server process until the master arkouda_server-locale0 process terminates in the arkouda-server container:
 
 ```
 sudo service ssh start
