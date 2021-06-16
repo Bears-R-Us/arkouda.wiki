@@ -378,7 +378,7 @@ cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
 (5) Is implemented via the following kubectl command:
 
 ```
-
+kubectl create secret generic arkouda-ssh --from-file=id_rsa --from-file=id_rsa.pub -n arkouda 
 ```
 
 Mounted in the helm chart as follows:
