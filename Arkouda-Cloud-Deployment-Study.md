@@ -402,3 +402,5 @@ volumes:
 helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
+
+_It is critical that deployment of the arkouda-locale pods completes prior to deploying arkouda-server._ Otherwise, the arkouda-server pod will not discover all of the arkouda-locale IP addresses, which results in less locales than expected. An [umbrella chart](https://itnext.io/helm-3-umbrella-charts-standalone-chart-image-tags-an-alternative-approach-78a218d74e2d) can be used to handle the dependency between the arkouda-locale and arkouda-server Helm deployments
