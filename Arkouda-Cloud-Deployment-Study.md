@@ -395,6 +395,12 @@ volumes:
       secretName: arkouda-ssh 
 ```
 
+Note: the key pair (id_rsa/id_rsa.pub) can be generated as follows:
+
+```
+ssh-keygen -t ed25519 -C
+```
+
 (8) Currently consists of two Helm charts that are executed in succession:
 
 ```
