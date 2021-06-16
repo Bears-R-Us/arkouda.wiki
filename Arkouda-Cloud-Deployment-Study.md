@@ -382,7 +382,7 @@ kubectl create secret generic arkouda-ssh --from-file=id_rsa --from-file=id_rsa.
 
 Mounted in the helm chart as follows:
 
-````
+```
 volumeMounts:
   - name: ssh-keys
     mountPath: "/home/ubuntu/ssh-keys"
