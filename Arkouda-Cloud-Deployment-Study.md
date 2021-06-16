@@ -297,13 +297,14 @@ The proof-of-concept detailed above demonstrates that a pure Kubernetes Arkouda 
 
 1. Utility to retrieve the arkouda-locale pod IP addresses from the Kubernetes API. As discussed above, this list of arkouda-locale pod IP's will be combined with the arkouda-server IP address to generate the SSH_SERVERS list.
 2. Utility to generate and set SSH_SERVERS env variable 
-3. Kubernetes secret and container mount to load id_rsa/id_rsa.pub needed to SSH between containers
-4. Updated Helm charts to mount id_rsa/id_rsa.pub in .ssh directory via Kubernetes secret
-5. Logic to cat id_rsa.pub and pupulate ~/.ssh/authorized_keys
-6. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
-7. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
-8. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
-9. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
+3. Logic to cat id_rsa.pub and pupulate ~/.ssh/authorized_keys
+4. Logic to start openssh server
+5. Kubernetes secret and container mount to load id_rsa/id_rsa.pub needed to SSH between containers
+6. Updated Helm charts to mount id_rsa/id_rsa.pub in .ssh directory via Kubernetes secret
+7. Utility that sets the request as well as limit cpu cores and memory k8s parameters per the[qthreads](https://chapel-lang.org/docs/usingchapel/tasks.html#controlling-the-number-of-threads) and [memMax](https://chapel-lang.org/docs/modules/standard/Memory/Diagnostics.html) parameters, respectively
+8. Unified, streamlined Helm chart that manages the deployments and dependencies of arkouda-locale and arkouda-server
+9. Updated configuration that uses [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) for [Infiniband](https://www.mellanox.com/pdf/whitepapers/IB_Intro_WP_190.pdf) connections
+10. Configuration logic that maps arkouda-server and arkouda-locale pods to IB addresses
 
 (1) implemented as a KubernetesDao that queries the Kubernetes API via the Python client:
 
@@ -337,8 +338,39 @@ The dao.get_pod_ips method invocation is wrapped in the [start-arkouda.sh](https
 
 ![](https://user-images.githubusercontent.com/10785153/121936110-4295fd80-cd17-11eb-8605-986d5bbfc5ac.png)
 
-(2) and (5) implemented in shell script:
+(2), (3) and (4) implemented in shell scripts
+
+For arkouda-server, the openssh server startup and ssh configuration is followed by logic to set the SSH_SERVERS
+env variable and start arkouda_server:
 
 ```
+sudo service ssh start
 
+mkdir ~/.ssh/
+sudo cp ~/ssh-keys/id_rsa* ~/.ssh/
+sudo chown -R ubuntu:ubuntu ~/.ssh/*
+chmod -R 600 ~/.ssh/*
+
+cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+
+export LOCALE_IPS=$(python3 /opt/client/arkouda/integration.py 'arkouda' 'arkouda-locale')
+export SSH_SERVERS="$MY_IP $LOCALE_IPS"
+
+./arkouda_server -nl ${NUMLOCALES:-1} --memTrack=${MEMTRACK:-true} --authenticate=${AUTHENTICATE:-false} \
+                 --logLevel=${LOG_LEVEL:-LogLevel.INFO}
+```
+
+For arkouda-locale, the openssh server startup is followed by ssh configuration and starting a "keep-alive" function that keeps the arkouda-locale container running in order to host the arkouda_server process until the master arkouda_server-locale0 process terminates in the arkouda-server container:
+
+```
+sudo service ssh start
+
+mkdir ~/.ssh/
+sudo cp ~/ssh-keys/id_rsa* ~/.ssh/
+sudo chown -R ubuntu:ubuntu ~/.ssh/*
+chmod -R 600 ~/.ssh/*
+
+cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+
+/bin/bash -c -- "while true; do sleep 600; done;"
 ```
