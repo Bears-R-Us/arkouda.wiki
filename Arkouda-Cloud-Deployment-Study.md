@@ -422,3 +422,8 @@ RUN rm -rf ~/.ssh/
 
 ENTRYPOINT sh /opt/start-arkouda-server.sh
 ```
+
+Deploying Akrkouda on k8s
+
+Using the helm charts discussed above, deploy arkouda-locale first, confirm all the pods are running, and then deploy arkouda-server.
+
