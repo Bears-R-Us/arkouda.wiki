@@ -408,4 +408,17 @@ helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
 
-_It is critical that deployment of the arkouda-locale pods completes prior to deploying arkouda-server._ Otherwise, the arkouda-server pod will not discover all of the arkouda-locale IP addresses, which results in less locales than expected. An [umbrella chart](https://itnext.io/helm-3-umbrella-charts-standalone-chart-image-tags-an-alternative-approach-78a218d74e2d) can be used to handle the dependency between the arkouda-locale and arkouda-server Helm deployments
+_It is critical that deployment of the arkouda-locale pods completes prior to deploying arkouda-server._ Otherwise, the arkouda-server pod will not discover all of the arkouda-locale IP addresses, which results in less locales than expected. An [umbrella chart](https://itnext.io/helm-3-umbrella-charts-standalone-chart-image-tags-an-alternative-approach-78a218d74e2d) can be used to handle the dependency between the arkouda-locale and arkouda-server Helm deployments.
+
+Docker Images for Pure Kubernetes Deployment of Arkouda
+
+
+_Building Pure Kubernetes Deployment Docker Images_
+
+Building the Arkouda Server image involves an _important_ and _distinct_ requirement related to the check-zmq and check-hdf5 [make](https://github.com/Bears-R-Us/arkouda/blob/master/Makefile) targets: an id_rsa/id_rsa.pub ssh key pair that corresponds to an authorized key for the machine the Docker image; the reason for this requirement is that the make build must do a loopback on the build host machine. The ssh key pair is passed into the image and then deleted at the end of the build process as shown in the Dockerfile:
+
+```
+RUN rm -rf ~/.ssh/
+
+ENTRYPOINT sh /opt/start-arkouda-server.sh
+```
