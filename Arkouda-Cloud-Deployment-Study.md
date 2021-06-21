@@ -33,11 +33,11 @@ The Arkouda server docker build command is as follows;
 docker build -f arkouda-server-docker -t hokiegeek2/arkouda-server:0.0.1
 ```
 
-The Arkouda server docker image for this study is located [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-server).
+The Arkouda server docker image for single-locale Arkouda-on-k8s is located [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-server).
 
 **Arkouda Server Kubernetes Deployment: Helm Chart**
 
-The Arouda Server is deployed as a Docker container on Kubernetes via a [Helm Chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/arkouda-server-chart). The [values.yaml](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-chart/values.yaml) file encapsulates cluster-specific config parameters:
+The Arkouda Server is deployed as a Docker container on Kubernetes via a [Helm Chart](https://github.com/hokiegeek2/arkouda/tree/arkouda-cloud/arkouda-server-chart). The [values.yaml](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-chart/values.yaml) file encapsulates cluster-specific config parameters:
 
 ```
 ######################## Pod Settings ########################
@@ -65,7 +65,7 @@ server:
 
 ```
 
-An example helm install command from the Arkouda project root directory is as follows:
+An example Helm install command from the Arkouda project root directory is as follows:
 
 ```
 helm install -n arkouda arkouda-server arkouda-server-chart/
@@ -85,17 +85,17 @@ The initial Arkouda Kubernetes deployment consisted of a single locale Arkouda s
 
 ![](https://user-images.githubusercontent.com/10785153/116131317-3e941a80-a69a-11eb-9a7e-18d0fcd3db42.png)
 
-While this provided a proof-of-concept of deploying dockerized Arkouda on Kubernetes, a key issue is that this represents a single locale Arkouda deployment and therefore does not leverage the horizontal scalability built into Arkouda via it's Chapel foundation. Consequently, an alternative Docker image is needed that enables multi-locale deployments. Ideally, a dockerized, multi-locale would utilize the Kubernetes scheduler--either wholly or in part--so that the entire Arkouda client-server stack can be deployed on Kubernetes.
+While single-locale Arkouda-on-k8s provides a proof-of-concept of deploying Arkouda on Kubernetes, a key issue is that this represents a single locale Arkouda deployment and therefore does not leverage the horizontal scalability built into Arkouda via it's Chapel foundation. Consequently, an alternative Docker image is needed that enables multi-locale deployments. Ideally, a dockerized, multi-locale Arkouda would utilize the Kubernetes scheduler--either wholly or in part--so that the entire Arkouda client-server stack can be deployed on Kubernetes.
 
 **Multi-locale Arkouda on Kubernetes: The Requirements**
 
 In order to deploy multi-locale Arkouda on Kubernetes, the following tech elements are required:
 
-1. Multi-locale, multi-host Docker--an image that enables launching of Arkouda across multiple locales deployed on multiple hosts. At a minimum, the COMM_SUBSTRATE cannot be smp, which is the substrate where locales communicate across shared memory on one machine.
-2. Non-smp COMM_SUBSTRATE--A GASNET comm substrate is needed to enable comms across locales deployed on multiple hosts
-3. Helm launch of arkouda_server--a Helm chart for deploying the Arkouda docker with arkouda_server in multi-locale mode
+1. Multi-locale, multi-host Docker--an image that enables launching of Arkouda across multiple locales deployed on multiple hosts.
+2. Non-smp COMM_SUBSTRATE--A GASNET comm substrate is needed that enable locale-locale comms across locales deployed on multiple hosts. At a minimum, the COMM_SUBSTRATE cannot be smp, which is the substrate where locales communicate across shared memory on one machine.
+3. Helm install of the arkouda_server master --a Helm chart for deploying the Arkouda docker with the arkouda_server master in multi-locale mode
 
-In addition, it would be preferable to schedule multi-host, multi-locale Arkouda via Kubernetes for the arkouda_server-locale0 process as well as all remaining locales to leverage the Kubernetes metrics, monitoring, and lifecycle management capabilities for the entire Arkouda server runtime. 
+In addition, it would be preferable to schedule multi-host, multi-locale Arkouda via Kubernetes for the arkouda_server-locale0 process _as well as all remaining locales_ to leverage the Kubernetes metrics, monitoring, and lifecycle management capabilities for the _entire_ Arkouda server runtime. 
 
 **Multi-locale, Multi-host Arkouda Docker Image**
 
@@ -108,7 +108,9 @@ A Docker image that enables a multi-locale, multi-host configurations ideally wi
 
 **Alternative Scheduler**
 
-[Slurm](https://slurm.schedmd.com/documentation.html) is normally the choice to schedule locales in multi-locale Arkouda deployments where there's 1 locale per host. Replacing Slurm with Kubernetes to schedule a multi-local Arkouda cluster would enable a single orchestrator/scheduler for HPC as well as microservices workflows. Another possibility would be to launch a job in Kubernetes which uses the [GASNET S spawner over udp](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) to launch the locales. In such a scenario, a helper application would be needed to register the servers and corresponding compute resources to prevent any host from being saturated.
+[Slurm](https://slurm.schedmd.com/documentation.html) is normally the choice to schedule locales in multi-locale Arkouda deployments where there's one locale per host. Replacing Slurm with Kubernetes to schedule a multi-local Arkouda cluster would enable a single orchestrator/scheduler for HPC as well as microservice workflows. 
+
+One possibility would be to launch a job in Kubernetes which uses the [GASNET S spawner over udp](https://gasnet.lbl.gov/dist-ex/udp-conduit/README) to launch the locales. In such a scenario, a helper application would be needed to register the servers and corresponding compute resources to prevent any host from being saturated.
 
 _Initial Approach to Non-Slurm, Multilocale Arkouda_
 
