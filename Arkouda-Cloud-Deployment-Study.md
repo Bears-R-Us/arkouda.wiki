@@ -410,8 +410,26 @@ helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 
 _It is critical that deployment of the arkouda-locale pods completes prior to deploying arkouda-server._ Otherwise, the arkouda-server pod will not discover all of the arkouda-locale IP addresses, which results in less locales than expected. An [umbrella chart](https://itnext.io/helm-3-umbrella-charts-standalone-chart-image-tags-an-alternative-approach-78a218d74e2d) can be used to handle the dependency between the arkouda-locale and arkouda-server Helm deployments.
 
-Docker Images for Pure Kubernetes Deployment of Arkouda
+_Docker Images for Pure Kubernetes Deployment of Arkouda_
 
+There are two Docker images for the pure k8s Arkouda deployment: udp-arkouda-server-base and udp-dynamic-arkouda-server. The [udp-arkouda-server-base](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-arkouda-server-base) image does the following: 
+
+1. Creates an ubuntu user w/ sudo privileges
+2. Adds a ssh key for the ubuntu user
+3. Installs openssh-server to enabling spawning Chapel locales via SSH
+4. Builds a Chapel binary configured for a UDP CHPL_COMM_SUBSTRATE:
+
+```
+CHPL_COMM_SUBSTRATE=udp
+CHPL_COMM=gasnet
+CHPL_LAUNCHER=amudprun
+```
+
+The [udp-dynamic-arkouda-server](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/udp-dynamic-arkouda-server) image does the following:
+
+1. Builds arkouda_server configured to spawn Chapel locales via SSH over UDP
+2. Installs the Arkouda client that accesses the Kubernetes API to retrieve the arkouda-locale pods
+3. Adds the start-arkouda-server.sh and start-arkouda-locale.sh scripts used to launch arkouda_server-locale0 and an ssh server (start-arkouda-server.sh) or a stay alive process and an ssh server (start-arkouda-locale.sh)
 
 _Building Pure Kubernetes Deployment Docker Images_
 
@@ -423,7 +441,7 @@ RUN rm -rf ~/.ssh/
 ENTRYPOINT sh /opt/start-arkouda-server.sh
 ```
 
-Deploying Akrkouda on k8s
+**Deploying Arkouda on k8s**
 
 Using the helm charts discussed above, deploy arkouda-locale first, confirm all the pods are running, and then deploy arkouda-server.
 
