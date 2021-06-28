@@ -467,8 +467,6 @@ Another option for access Arkouda from Kubernetes is to deploy Arkouda on Slurm 
 
 ## Deploying Arkouda to Slurm from Jupytherhub
 
-[Here](#Deploying Arkouda to Slurm from Jupytherhub)
-
 _Preparing the Slurm Worker Nodes_
 
 All slurm worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
