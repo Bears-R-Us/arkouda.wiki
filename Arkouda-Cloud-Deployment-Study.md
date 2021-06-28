@@ -521,9 +521,9 @@ A few important notes regarding the above Arkouda slurm batch script:
 2. CHPL_GASNET_MORE_CFG_OPTIONS is required since Arkouda is executing within a Docker container
 3. Number of tasks matches the number of Arkouda locales, in this case 3
 
-_Testing Arkouda-on-Slurm from Jupyterhub_
+### Testing Arkouda-on-Slurm from Jupyterhub
 
-This [slurm-on-docker compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.
+This [slurm docker-compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
 
