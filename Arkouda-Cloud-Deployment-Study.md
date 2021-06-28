@@ -466,9 +466,39 @@ Accessing via the Python REPL shows ak.get_config() returns list of two Arkouda 
 As of 20210628, there are two issues with Arkouda deployed via UDP/SSH Spawner that must be resolved, both of which are observed in Arkouda on Kubernetes as well as bare-metal Arkouda:
 
 1. Strings object generation is exceptionally slow for several Strings object sizes and fails at sizes 1 million and above
-2. array -> hdf5 writes work correctly, but reading in saved arrays fails
+2. array -> hdf5 writes work correctly, but reading hdf5 files into Arkouda arrays and Strings fail.
 
+### Strings Generation
 
+Generating a [Strings](https://arkouda.readthedocs.io/en/latest/usage/strings.html?highlight=strings) object, which consists of two arrays: (1) bytes, a uint8 char array containing string char sequences separated by null uint8 characters and (2) offsets, which is an int array indicating where each string char sequence starts within the bytes array.
+
+Generation of a 100000 size Strings object in a 3-node Arkouda-UDP-SSH Spawner-Kubernetes cluster takes approximately 2.5 minutes:
+
+![](https://user-images.githubusercontent.com/10785153/123091899-e2c6e300-d3f7-11eb-8acd-a19700d10b6d.png)
+
+Attempts at generating a one million-sized Strings object results in the Arkouda server cluster hanging indefinitely.
+
+In contrast, generation of a 100 million size int array took ~ 110 ms and saving to hdf5 took ~ 350 ms:
+
+![](https://user-images.githubusercontent.com/10785153/123088712-13a51900-d3f4-11eb-8d59-d1ecc73df237.png)
+
+### HDF5 Reads
+
+Reading in a 100 million-sized int array works incorrectly:
+
+![](https://user-images.githubusercontent.com/10785153/123088918-51a23d00-d3f4-11eb-8312-07a4afbceaaa.png)
+
+Using the native h5ls utility to inspect a set of three hdf5 files corresponding to a ten-member int array shows all the data was written correctly to hdf5:
+
+![](https://user-images.githubusercontent.com/10785153/123135475-d8204400-d41f-11eb-8c67-845b15ec3424.png)
+
+Importantly, the same hdf5 read error is also observed in a three locale, bare-metal Arkouda-UDP-SSH Spawner cluster:
+
+![](https://user-images.githubusercontent.com/10785153/123132713-06e8eb00-d41d-11eb-969e-7ba341424902.png)
+
+In analogy to Arkouda-UDP-SSH-Spawner-k8s, h5ls inspecation of a set of three hdf5 files corresponding to a ten-member int array shows all the data was written correctly to hdf5:
+
+![](https://user-images.githubusercontent.com/10785153/123135475-d8204400-d41f-11eb-8c67-845b15ec3424.png)
 
 ## Arkouda on Slurm from Jupyterhub
 
