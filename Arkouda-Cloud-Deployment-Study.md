@@ -644,6 +644,23 @@ db3544101ef1   b6b194594c39   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 mi
 (base) hokiegeek2:hokiegeek2-forks kjyost$ 
 ```
 
+Now that the cluster is up, log into the slurmnode1 container, install Chapel dependencies, config env variables, and install Chapel using the excellent instructions on the Arkouda [README](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel):
+
+```
+sudo apt-get update && sudo apt install openssh-server hdf5-tools curl -y
+
+export CHPL_COMM=gasnet
+export CHPL_COMM_SUBSTRATE=gasnet
+
+cd ~/
+
+wget https://github.com/chapel-lang/chapel/releases/download/1.24.1/chapel-1.24.1.tar.gz
+tar -xvf chapel-1.24.1.tar.gz
+cd chapel-1.24.1
+export CHPL_HOME=$PWD
+
+```
+
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
 
 ![](https://user-images.githubusercontent.com/10785153/123623199-2b591480-d7db-11eb-96cd-6ceb980c2c4e.png)
