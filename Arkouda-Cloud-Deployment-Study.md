@@ -607,7 +607,7 @@ https://user-images.githubusercontent.com/10785153/123512103-9546b200-d653-11eb-
 
 View the arkouda.out file to see that the arkouda_server-locale0 process has started as expected:
 
-![](https://user-images.githubusercontent.com/10785153/123512112-a7c0eb80-d653-11eb-85a3-f7dc20641ee4.png)
+![](https://user-images.githubusercontent.com/10785153/123681521-eef7d980-d817-11eb-9fc1-8bbe24bcf822.png)
 
 SSH to one of the worker nodes to confirm the arkouda_server process is running and that there are the expected number of locales:
 
