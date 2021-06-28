@@ -447,3 +447,85 @@ ENTRYPOINT sh /opt/start-arkouda-server.sh
 
 Using the helm charts discussed above, deploy arkouda-locale first, confirm all the pods are running, and then deploy arkouda-server.
 
+**Arkouda on Slurm via Jupyterhub**
+
+Another option for access Arkouda from Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
+
+https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png
+
+**Deploying Arkouda to Slurm from Jupytherhub**
+
+_Preparing the Slurm Worker Nodes_
+
+All slurm worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
+
+As noted previously, to utilize the gasnet CHPL_COMM and udp CHPL_COMM_SUBSTRATE, the following env variables must be set prior to building Chapel:
+
+```
+export CHPL_COMM=gasnet
+export CHPL_COMM_SUBSTRATE=udp
+```
+
+Also as previously noted, the following env variable needs to be specified prior to building Chapel in order to execute Chapel/Arkouda in Docker:
+
+```
+export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
+```
+
+_The Arkouda Slurm Batch Script_
+
+The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on Slurm:
+```
+#!/bin/bash
+#
+#SBATCH --job-name=arkouda-3-node
+#SBATCH --output=arkouda.out
+#
+#SBATCH --ntasks=3
+#
+export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
+export SSH_SERVERS='slurmnode1 slurmnode2 slurmnode3'
+
+#sbcast -f /home/admin/arkouda_server /tmp/arkouda_server
+#sbcast -f /home/admin/arkouda_server_real /tmp/arkouda_server_real
+/home/admin/arkouda_server -nl 3
+```
+
+A few important notes regarding the above Arkouda slurm batch script:
+
+1. The SSH_SERVERS env variable listing the hostnames or ip addresses much be provided since CHPL_COMM=gasnet and CCHPL_COMM_SUBSTRATE=udp
+2. CHPL_GASNET_MORE_CFG_OPTIONS is required since Arkouda is executing within a Docker container
+3. Number of tasks matches the number of Arkouda locales, in this case 3
+
+
+_Testing Arkouda-on-Slurm from Jupyterhub_
+
+This [slurm-on-docker compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.
+
+The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
+
+![](https://user-images.githubusercontent.com/10785153/123623199-2b591480-d7db-11eb-96cd-6ceb980c2c4e.png)
+
+The arkouda.slurm is into slurm-jupyter docker:
+
+![](https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png)
+
+The Arkouda slurm job is launched as follows:
+
+![](https://user-images.githubusercontent.com/10785153/123624786-ffd72980-d7dc-11eb-9e39-14d1b138228d.png)
+
+Confirm the Arkouda slurm job is running by pushing the reload button and confirm it shows in the Slurm queue:
+
+https://user-images.githubusercontent.com/10785153/123512103-9546b200-d653-11eb-8ab7-8499489effff.png
+
+View the arkouda.out file to see that the arkouda_server-locale0 process has started as expected:
+
+![](https://user-images.githubusercontent.com/10785153/123512112-a7c0eb80-d653-11eb-85a3-f7dc20641ee4.png)
+
+SSH to one of the worker nodes to confirm the arkouda_server process is running and that there are the expected number of locales:
+
+![](https://user-images.githubusercontent.com/10785153/123512525-ed7eb380-d655-11eb-9603-9fba6670033f.png)
+
+Finally, launch a Python REPL and execute ak.get_config() to confirm the expected cluster configuration:
+
+![](https://user-images.githubusercontent.com/10785153/123512576-3a628a00-d656-11eb-9c28-433017d294e9.png)
