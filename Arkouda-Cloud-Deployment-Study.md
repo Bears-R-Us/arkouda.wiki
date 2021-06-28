@@ -696,6 +696,9 @@ make install-deps
 make
 ```
 
+Now start ssh-server on each worker node
+
+
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
 
 ![](https://user-images.githubusercontent.com/10785153/123623199-2b591480-d7db-11eb-96cd-6ceb980c2c4e.png)
