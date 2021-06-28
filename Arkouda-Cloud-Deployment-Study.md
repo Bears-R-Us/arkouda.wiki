@@ -491,7 +491,7 @@ export CHPL_COMM=gasnet
 export CHPL_COMM_SUBSTRATE=udp
 ```
 
-Also as previously noted, the following steps are required to build Chapel in order to execute Chapel/Arkouda in Docker via docker-compose or Kubernetes:
+Also as noted [above](https://github.com/Bears-R-Us/arkouda/wiki/Arkouda-Cloud-Deployment-Study#special-chapel-build-procedure-for-chapel-on-k8s), the following steps are required to build Chapel in order to execute Chapel/Arkouda in Docker via Kubernetes--as well as Docker compose:
 
 ```
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
@@ -502,7 +502,8 @@ make -j
 
 #### The Arkouda Slurm Batch Script
 
-The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on the example docker-compose-slurm [example cluster](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601):
+The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on a docker-compose-slurm [example cluster](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601):
+
 ```
 #!/bin/bash
 #
@@ -528,7 +529,63 @@ A few important notes regarding the above Arkouda slurm batch script:
 
 ### Testing Arkouda-on-Slurm from Jupyterhub
 
-This [slurm docker-compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.
+This [slurm docker-compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.  
+
+The docker-compose.yml file is as follows:
+
+```
+services:
+  slurmjupyter:
+        image: rancavil/slurm-jupyter:19.05.5-1
+        hostname: slurmjupyter
+        user: admin
+        volumes:
+                - shared-vol:/home/admin
+        ports:
+                - 8888:8888
+  slurmmaster:
+        image: rancavil/slurm-master:19.05.5-1
+        hostname: slurmmaster
+        user: admin
+        volumes:
+                - shared-vol:/home/admin
+        ports:
+                - 6817:6817
+                - 6818:6818
+                - 6819:6819
+  slurmnode1:
+        image: rancavil/slurm-node:19.05.5-1
+        hostname: slurmnode1
+        user: admin
+        volumes:
+                - shared-vol:/home/admin
+        environment:
+                - SLURM_NODENAME=slurmnode1
+        links:
+                - slurmmaster
+  slurmnode2:
+        image: rancavil/slurm-node:19.05.5-1
+        hostname: slurmnode2
+        user: admin
+        volumes:
+                - shared-vol:/home/admin
+        environment:
+                - SLURM_NODENAME=slurmnode2
+        links:
+                - slurmmaster
+  slurmnode3:
+        image: rancavil/slurm-node:19.05.5-1
+        hostname: slurmnode3
+        user: admin
+        volumes:
+                - shared-vol:/home/admin
+        environment:
+                - SLURM_NODENAME=slurmnode3
+        links:
+                - slurmmaster
+volumes:
+        shared-vol:
+```
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
 
