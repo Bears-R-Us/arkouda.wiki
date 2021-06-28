@@ -445,7 +445,17 @@ ENTRYPOINT sh /opt/start-arkouda-server.sh
 
 **Deploying Arkouda on k8s**
 
-Using the helm charts discussed above, deploy arkouda-locale first, confirm all the pods are running, and then deploy arkouda-server.
+Using the helm charts discussed above, deploy arkouda-locale first, confirm all the pods are running, and then deploy arkouda-server. If both the arkouda-locale and arkouda-server deployments proceeded normally, the kubectl command will show both types of pods running:
+
+![](https://user-images.githubusercontent.com/10785153/121939387-fbaa0700-cd1a-11eb-86c8-3f7d3e94a858.png)
+
+The kubectl logs with the arkouda-server pod will show (1) that all nodes within the SSH_SERVER list are accessible via SSH and (2) the arkouda_server-locale0 process started up normally:
+
+![](https://user-images.githubusercontent.com/10785153/121939944-94d91d80-cd1b-11eb-91de-4ab5110c2336.png)
+
+Accessing via the Python REPL shows ak.get_config() returns list of two Arkouda locales, both of which having Kubernetes pod hostnames:
+
+![](https://user-images.githubusercontent.com/10785153/121940062-b4704600-cd1b-11eb-9613-49c974e232a1.png)
 
 **Arkouda on Slurm via Jupyterhub**
 
