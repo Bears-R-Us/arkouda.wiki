@@ -652,8 +652,8 @@ sudo apt-get update && sudo apt install openssh-server hdf5-tools curl -y
 export CHPL_COMM=gasnet
 export CHPL_COMM_SUBSTRATE=udp
 
+# Switch to /home/admin, download, and extract CHPL
 cd ~/
-
 wget https://github.com/chapel-lang/chapel/releases/download/1.24.1/chapel-1.24.1.tar.gz
 tar -xvf chapel-1.24.1.tar.gz
 cd chapel-1.24.1
@@ -663,7 +663,26 @@ source $CHPL_HOME/util/setchplenv.bash
 # specific configuration for Chapel-Docker-docker compose/Kubernetes
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
 touch third-party/gasnet/Makefile
+
+# Build chapel
 make -j
+
+# update PATH
+admin@slurmnode1:~/chapel-1.24.1$ export PATH=$PWD/bin/linux64-x86_64/:$PATH
+admin@slurmnode1:~/chapel-1.24.1$ chpl --version
+chpl version 1.24.1
+Copyright 2020-2021 Hewlett Packard Enterprise Development LP
+Copyright 2004-2019 Cray Inc.
+(See LICENSE file for more details)
+admin@slurmnode1:~/chapel-1.24.1$ 
+
+# clone and build Arkouda
+git clone https://github.com/Bears-R-Us/arkouda.git
+cd arkouda
+
+# Set SSH_SERVERS=localhost to enable check-zmq
+export SSH_SERVERS=localhost
+
 ```
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
