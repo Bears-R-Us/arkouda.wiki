@@ -466,10 +466,13 @@ export CHPL_COMM=gasnet
 export CHPL_COMM_SUBSTRATE=udp
 ```
 
-Also as previously noted, the following env variable needs to be specified prior to building Chapel in order to execute Chapel/Arkouda in Docker:
+Also as previously noted, the following steps are required to build Chapel in order to execute Chapel/Arkouda in Docker via docker-compose or Kubernetes:
 
 ```
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
+cd $CHPL_HOME
+touch third-party/gasnet/Makefile
+make -j
 ```
 
 _The Arkouda Slurm Batch Script_
