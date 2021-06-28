@@ -496,9 +496,11 @@ Importantly, the same hdf5 read error is also observed in a three locale, bare-m
 
 ![](https://user-images.githubusercontent.com/10785153/123132713-06e8eb00-d41d-11eb-969e-7ba341424902.png)
 
-In analogy to Arkouda-UDP-SSH-Spawner-k8s, h5ls inspecation of a set of three hdf5 files corresponding to a ten-member int array shows all the data was written correctly to hdf5:
+In analogy to Arkouda-UDP-SSH-Spawner-k8s, h5ls inspection of a set of three hdf5 files corresponding to a ten-member int array shows all the data was written correctly to hdf5:
 
 ![](https://user-images.githubusercontent.com/10785153/123135475-d8204400-d41f-11eb-8c67-845b15ec3424.png)
+
+In addition, the Strings array generation performance for Arkouda-UDP-SSH Spawner has virtually the same poor performance as the Kubernetes variant. Consequently, it _appears_ the combination of the udp CHPL_COMM_SUBSTRATE and SSH Spawner is causing the poor performance of Strings generation as well as incorrect hdf5 read results, not deployment of Arkouda on Kubernetes.
 
 ## Arkouda on Slurm from Jupyterhub
 
