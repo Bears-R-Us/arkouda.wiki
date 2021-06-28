@@ -565,6 +565,8 @@ A few important notes regarding the above Arkouda slurm batch script:
 
 This [slurm docker-compose](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601) example makes it easy to deploy a Slurm cluster via docker compose. Included within this example Slurm on-docker-compose example is a slurm-jupyter Docker image.  
 
+#### docker-compose.yml
+
 The docker-compose.yml file is as follows:
 
 ```
@@ -619,6 +621,27 @@ services:
                 - slurmmaster
 volumes:
         shared-vol:
+```
+
+#### Docker Compose Startup
+
+After cd to the directory containing the docker-compose.yml file, start up the docker compose cluster as follows:
+
+```
+docker compose up -d 
+```
+
+Confirm the cluster is up:
+
+```
+(base) hokiegeek2:hokiegeek2-forks kjyost$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                                                                     NAMES
+d4f27bc52c56   8a546d3d07f5   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 minutes   6817-6819/tcp                                                             hokiegeek2-forks_slurmnode3_1
+dfc715f6bd00   8a546d3d07f5   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 minutes   6817-6819/tcp                                                             hokiegeek2-forks_slurmnode2_1
+e50fcdcc4e26   8a546d3d07f5   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 minutes   6817-6819/tcp                                                             hokiegeek2-forks_slurmnode1_1
+db3544101ef1   b6b194594c39   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 minutes   0.0.0.0:8888->8888/tcp, :::8888->8888/tcp                                 hokiegeek2-forks_slurmjupyter_1
+4853e4587dd6   f560e7d2dcf9   "/etc/slurm-llnl/doc…"   5 minutes ago   Up 5 minutes   3306/tcp, 0.0.0.0:6817-6819->6817-6819/tcp, :::6817-6819->6817-6819/tcp   hokiegeek2-forks_slurmmaster_1
+(base) hokiegeek2:hokiegeek2-forks kjyost$ 
 ```
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
