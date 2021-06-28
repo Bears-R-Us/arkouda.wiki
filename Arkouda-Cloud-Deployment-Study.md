@@ -620,3 +620,5 @@ Finally, launch a Python REPL and execute ak.get_config() to confirm the expecte
 ### Arkouda on UDP-Slurm Test Results
 
 Initial functional testing shows that Arkouda on slurm-udp works well with the exception of generation of Strings objects, which is unacceptably slow. In addition, Strings generation hangs for Strings one million or above in size. However, unlike Arkouda on Kubernetes, array generation for hdf5 file reads works correctly.
+
+![](https://user-images.githubusercontent.com/10785153/123663518-79364280-d804-11eb-8a07-f53722a75550.png)
