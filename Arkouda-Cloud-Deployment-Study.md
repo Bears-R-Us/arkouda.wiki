@@ -468,7 +468,7 @@ _Issues with Deploying Arkouda via udp/ssh_
 
 
 
-[**Deploying Arkouda to Slurm from Jupytherhub**](#arkouda-slurm-jupyter)
+[**Deploying Arkouda to Slurm from Jupytherhub**](#arkouda)
 
 _Preparing the Slurm Worker Nodes_
 
@@ -514,7 +514,6 @@ A few important notes regarding the above Arkouda slurm batch script:
 1. The SSH_SERVERS env variable listing the hostnames or ip addresses much be provided since CHPL_COMM=gasnet and CCHPL_COMM_SUBSTRATE=udp
 2. CHPL_GASNET_MORE_CFG_OPTIONS is required since Arkouda is executing within a Docker container
 3. Number of tasks matches the number of Arkouda locales, in this case 3
-
 
 _Testing Arkouda-on-Slurm from Jupyterhub_
 
