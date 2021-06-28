@@ -510,8 +510,8 @@ The slurm batch script, which is used to launch the Arkouda job on slurm, is as 
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
 export SSH_SERVERS='slurmnode1 slurmnode2 slurmnode3'
 
-#sbcast -f /home/admin/arkouda_server /home/admin/arkouda_server
-#sbcast -f /home/admin/arkouda_server_real /home/admin/arkouda_server_real
+sbcast -f /home/admin/arkouda_server /home/admin/arkouda_server
+sbcast -f /home/admin/arkouda_server_real /home/admin/arkouda_server_real
 /home/admin/arkouda_server -nl 3
 ```
 
@@ -520,6 +520,7 @@ A few important notes regarding the above Arkouda slurm batch script:
 1. The SSH_SERVERS env variable listing the hostnames or ip addresses much be provided since CHPL_COMM=gasnet and CCHPL_COMM_SUBSTRATE=udp
 2. CHPL_GASNET_MORE_CFG_OPTIONS is required since Arkouda is executing within a Docker container
 3. Number of tasks matches the number of Arkouda locales, in this case 3
+4. sbcast is used to deploy arkouda_server and arkouda_server_real to all slurm worker nodes
 
 ### Testing Arkouda-on-Slurm from Jupyterhub
 
