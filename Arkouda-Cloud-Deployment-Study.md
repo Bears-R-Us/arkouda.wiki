@@ -680,9 +680,13 @@ admin@slurmnode1:~/chapel-1.24.1$
 git clone https://github.com/Bears-R-Us/arkouda.git
 cd arkouda
 
-# Set SSH_SERVERS=localhost to enable check-zmq
+# Set SSH_SERVERS=localhost and start openssh-server to enable check-zmq
 export SSH_SERVERS=localhost
+sudo service ssh start
 
+# install deps and build Arkouda
+make install-deps
+make
 ```
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
