@@ -470,6 +470,8 @@ Another potential option for deploying and accessing Arkouda via Kubernetes is t
 
 ![](https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png)
 
+A platform-agnostic means of deploying Arkouda on Slurm from Jupyterhub is to use the CHPL_COMM=gasnet, CHPL_COMM_SUBSTRATE=udp [orchestration approach](https://chapel-lang.org/docs/platforms/udp.html#using-udp-slurm).
+
 ### Deploying Arkouda to Slurm from Jupytherhub
 
 _Preparing the Slurm Worker Nodes_
