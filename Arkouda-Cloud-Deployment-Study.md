@@ -459,13 +459,18 @@ Accessing via the Python REPL shows ak.get_config() returns list of two Arkouda 
 
 _Issues with Deploying Arkouda via udp/ssh_
 
-**Arkouda on Slurm via Jupyterhub**
+As of 20210628, there are two issues with Arkouda deployed via UDP/SSH Spawner that must be resolved, both of which are observed in Arkouda on Kubernetes as well as bare-metal Arkouda:
 
-Another option for access Arkouda from Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
+1. Strings object generation is exceptionally slow for several Strings object sizes and fails at sizes 1 million and above
+2. array -> hdf5 writes work correctly, but reading in saved arrays fails
+
+## Deploying Arkouda on Slurm from Jupyterhub
+
+Another potential option for deploying and accessing Arkouda via Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
 
 ![](https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png)
 
-## Deploying Arkouda to Slurm from Jupytherhub
+### Deploying Arkouda to Slurm from Jupytherhub
 
 _Preparing the Slurm Worker Nodes_
 
