@@ -17,7 +17,11 @@ At a minimum, will need to have the arkouda_server process deployable via a Dock
 
 ### Single-Host Arkouda Containerization
 
-The Arkouda [server docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-docker) extends the Chapel [GASNet smp](https://hub.docker.com/r/chapel/chapel-gasnet/) image for prototyping purposes. An important detail within the Dockerfile is the following:
+The Arkouda [server docker image](https://github.com/hokiegeek2/arkouda/blob/arkouda-cloud/arkouda-server-docker) extends the Chapel [GASNet smp](https://hub.docker.com/r/chapel/chapel-gasnet/) image for prototyping purposes. 
+
+#### Special Chapel Build Procedure for Chapel on K8s
+
+An important detail within the Dockerfile is the following:
 
 ```
 RUN export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
