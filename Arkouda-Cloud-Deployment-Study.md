@@ -467,8 +467,9 @@ _Issues with Deploying Arkouda via udp/ssh_
 
 
 
+## Deploying Arkouda to Slurm from Jupytherhub
 
-[**Deploying Arkouda to Slurm from Jupytherhub**](#ArkoudaSlurmDockerCompose)
+[Here](#Deploying Arkouda to Slurm from Jupytherhub
 
 _Preparing the Slurm Worker Nodes_
 
