@@ -463,6 +463,11 @@ Another option for access Arkouda from Kubernetes is to deploy Arkouda on Slurm 
 
 https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png
 
+_Issues with Deploying Arkouda via udp/ssh_
+
+
+
+
 **Deploying Arkouda to Slurm from Jupytherhub**
 
 _Preparing the Slurm Worker Nodes_
