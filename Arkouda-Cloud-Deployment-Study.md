@@ -650,7 +650,7 @@ Now that the cluster is up, log into the slurmnode1 container, install Chapel de
 sudo apt-get update && sudo apt install openssh-server hdf5-tools curl -y
 
 export CHPL_COMM=gasnet
-export CHPL_COMM_SUBSTRATE=gasnet
+export CHPL_COMM_SUBSTRATE=udp
 
 cd ~/
 
@@ -658,7 +658,12 @@ wget https://github.com/chapel-lang/chapel/releases/download/1.24.1/chapel-1.24.
 tar -xvf chapel-1.24.1.tar.gz
 cd chapel-1.24.1
 export CHPL_HOME=$PWD
+source $CHPL_HOME/util/setchplenv.bash
 
+# specific configuration for Chapel-Docker-docker compose/Kubernetes
+export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
+touch third-party/gasnet/Makefile
+make -j
 ```
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
