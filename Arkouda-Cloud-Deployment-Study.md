@@ -680,6 +680,13 @@ admin@slurmnode1:~/chapel-1.24.1$
 git clone https://github.com/Bears-R-Us/arkouda.git
 cd arkouda
 
+# Generate ssh key and add public ssh key to authorized_keys
+admin@slurmnode1:~/arkouda$ ssh-keygen -C admin
+Your identification has been saved in /home/admin/.ssh/id_rsa
+Your public key has been saved in /home/admin/.ssh/id_rsa.pub
+dmin@slurmnode1:~/arkouda$ cat ~/.ssh/id_rsa.pub 
+admin@slurmnode1:~/arkouda$ vi ~/.ssh/authorized_keys
+
 # Set SSH_SERVERS=localhost and start openssh-server to enable check-zmq
 export SSH_SERVERS=localhost
 sudo service ssh start
