@@ -457,15 +457,13 @@ Accessing via the Python REPL shows ak.get_config() returns list of two Arkouda 
 
 ![](https://user-images.githubusercontent.com/10785153/121940062-b4704600-cd1b-11eb-9613-49c974e232a1.png)
 
+_Issues with Deploying Arkouda via udp/ssh_
+
 **Arkouda on Slurm via Jupyterhub**
 
 Another option for access Arkouda from Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
 
-https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png
-
-_Issues with Deploying Arkouda via udp/ssh_
-
-
+![](https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png)
 
 ## Deploying Arkouda to Slurm from Jupytherhub
 
