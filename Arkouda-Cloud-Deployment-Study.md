@@ -480,18 +480,20 @@ A platform-agnostic means of deploying Arkouda on Slurm from Jupyterhub is to us
 
 ### Deploying Arkouda to Slurm from Jupyterhub
 
+Deploying Arkouda to a Slurm cluster requires (1) installing Chapel and Arkouda dependent libraries on all worker nodes, (2) building Arkouda on a bare-metal or Docker image matching the worker nodes and (3) deploying the arkouda_server and arkouda_server_real binaries to all Slurm worker nodes
+
 #### Preparing the Slurm Worker Nodes
 
 All slurm worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
 
-As noted previously, to utilize the gasnet CHPL_COMM and udp CHPL_COMM_SUBSTRATE, the following env variables must be set prior to building Chapel:
+As noted previously, to utilize the gasnet CHPL_COMM and udp CHPL_COMM_SUBSTRATE, the following env variables _must be set prior to building Chapel_:
 
 ```
 export CHPL_COMM=gasnet
 export CHPL_COMM_SUBSTRATE=udp
 ```
 
-Also as noted [above](https://github.com/Bears-R-Us/arkouda/wiki/Arkouda-Cloud-Deployment-Study#special-chapel-build-procedure-for-chapel-on-k8s), the following steps are required to build Chapel in order to execute Chapel/Arkouda in Docker via Kubernetes--as well as Docker compose:
+Also as noted [above](https://github.com/Bears-R-Us/arkouda/wiki/Arkouda-Cloud-Deployment-Study#special-chapel-build-procedure-for-chapel-on-k8s), the following steps are required to build Chapel in order to execute Chapel/Arkouda in Docker via Kubernetes as well as docker-compose:
 
 ```
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
@@ -502,7 +504,7 @@ make -j
 
 #### The Arkouda Slurm Batch Script
 
-The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on a docker-compose-slurm [example cluster](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601):
+The Slurm batch script, which is used to launch the Arkouda job on Slurm, is as follows for a three-node Arkouda cluster on a docker-compose-slurm [example cluster](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601):
 
 ```
 #!/bin/bash
@@ -614,3 +616,7 @@ SSH to one of the worker nodes to confirm the arkouda_server process is running 
 Finally, launch a Python REPL and execute ak.get_config() to confirm the expected cluster configuration:
 
 ![](https://user-images.githubusercontent.com/10785153/123512576-3a628a00-d656-11eb-9c28-433017d294e9.png)
+
+### Arkouda on UDP-Slurm Test Results
+
+Initial functional testing shows that Arkouda on slurm-udp works well with the exception of generation of Strings objects, which is unacceptably slow. In addition, Strings generation hangs for Strings one million or above in size. However, unlike Arkouda on Kubernetes, array generation for hdf5 file reads works correctly.
