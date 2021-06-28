@@ -464,7 +464,7 @@ As of 20210628, there are two issues with Arkouda deployed via UDP/SSH Spawner t
 1. Strings object generation is exceptionally slow for several Strings object sizes and fails at sizes 1 million and above
 2. array -> hdf5 writes work correctly, but reading in saved arrays fails
 
-## Deploying Arkouda on Slurm from Jupyterhub
+## Arkouda on Slurm from Jupyterhub
 
 Another potential option for deploying and accessing Arkouda via Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
 
