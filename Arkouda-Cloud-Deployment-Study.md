@@ -474,9 +474,9 @@ Another potential option for deploying and accessing Arkouda via Kubernetes is t
 
 A platform-agnostic means of deploying Arkouda on Slurm from Jupyterhub is to use the CHPL_COMM=gasnet, CHPL_COMM_SUBSTRATE=udp [orchestration approach](https://chapel-lang.org/docs/platforms/udp.html#using-udp-slurm).
 
-### Deploying Arkouda to Slurm from Jupytherhub
+### Deploying Arkouda to Slurm from Jupyterhub
 
-_Preparing the Slurm Worker Nodes_
+#### Preparing the Slurm Worker Nodes
 
 All slurm worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
 
@@ -496,9 +496,9 @@ touch third-party/gasnet/Makefile
 make -j
 ```
 
-_The Arkouda Slurm Batch Script_
+#### The Arkouda Slurm Batch Script
 
-The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on Slurm:
+The slurm batch script, which is used to launch the Arkouda job on slurm, is as follows for a three-node Arkouda cluster on the example docker-compose-slurm [example cluster](https://medium.com/analytics-vidhya/slurm-cluster-with-docker-9f242deee601):
 ```
 #!/bin/bash
 #
@@ -510,8 +510,8 @@ The slurm batch script, which is used to launch the Arkouda job on slurm, is as 
 export CHPL_GASNET_MORE_CFG_OPTIONS=--enable-force-posix-realtime
 export SSH_SERVERS='slurmnode1 slurmnode2 slurmnode3'
 
-#sbcast -f /home/admin/arkouda_server /tmp/arkouda_server
-#sbcast -f /home/admin/arkouda_server_real /tmp/arkouda_server_real
+#sbcast -f /home/admin/arkouda_server /home/admin/arkouda_server
+#sbcast -f /home/admin/arkouda_server_real /home/admin/arkouda_server_real
 /home/admin/arkouda_server -nl 3
 ```
 
