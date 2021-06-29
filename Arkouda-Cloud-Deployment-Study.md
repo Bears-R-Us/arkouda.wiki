@@ -732,6 +732,21 @@ Finally, launch a Python REPL and execute ak.get_config() to confirm the expecte
 
 ![](https://user-images.githubusercontent.com/10785153/123512576-3a628a00-d656-11eb-9c28-433017d294e9.png)
 
+### Slurm docker compose Notes
+
+#### Stopping the slurm-docker-compose Cluster
+
+There are two ways to take down the docker-compose slurm cluster: down and stop. 
+
+The down option removes all containers and the corresponding docker compose network. Importantly, this means any app installations--including the two needed by Arkouda-gasnet-udp, openssh-server and hdf5-tools--are removed. Consequently, if ```docker-compose down``` is invoked, openssh-server and hdf5-tools will need to be reinstalled.
+
+IF ```docker-compose stop``` is invoked, all containers and the corresponding docker-compose network are saved. Invoking ```docker start``` will start the contains back up.
+
+#### Bringing slurm-docker-compose Back U
+
+When the sturm-docker-compose cluster is brought back up, either via ```docker-compose up -d``` (needed if cluster is stopped with ```docker-compose down```) or ```docker-compose start```, the ssh server needs to be started on each container via the workstation CLI.
+
+
 ### Arkouda on UDP-Slurm Test Results
 
 Initial functional testing shows that Arkouda on slurm-udp works well with the exception of generation of Strings objects, which is unacceptably slow. In addition, Strings generation hangs for Strings one million or above in size. However, unlike Arkouda on Kubernetes, array generation for hdf5 file reads works correctly.
