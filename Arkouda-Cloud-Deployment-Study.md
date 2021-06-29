@@ -718,7 +718,7 @@ The Arkouda slurm job is launched as follows:
 
 Confirm the Arkouda slurm job is running by pushing the reload button and confirm it shows in the Slurm queue:
 
-https://user-images.githubusercontent.com/10785153/123512103-9546b200-d653-11eb-8ab7-8499489effff.png
+![](https://user-images.githubusercontent.com/10785153/123512103-9546b200-d653-11eb-8ab7-8499489effff.png)
 
 View the arkouda.out file to see that the arkouda_server-locale0 process has started as expected:
 
