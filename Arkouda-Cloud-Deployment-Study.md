@@ -732,7 +732,7 @@ Finally, launch a Python REPL and execute ak.get_config() to confirm the expecte
 
 ![](https://user-images.githubusercontent.com/10785153/123512576-3a628a00-d656-11eb-9c28-433017d294e9.png)
 
-### Slurm docker compose Notes
+### slurm-docker-compose Notes
 
 #### Stopping the slurm-docker-compose Cluster
 
@@ -742,7 +742,7 @@ The down option removes all containers and the corresponding docker compose netw
 
 IF ```docker-compose stop``` is invoked, all containers and the corresponding docker-compose network are saved. Invoking ```docker start``` will start the contains back up.
 
-#### Bringing slurm-docker-compose Back U
+#### Bringing slurm-docker-compose Back Up
 
 When the sturm-docker-compose cluster is brought back up, either via ```docker-compose up -d``` (needed if cluster is stopped with ```docker-compose down```) or ```docker-compose start```, the ssh server needs to be started on each container via the workstation CLI.
 
