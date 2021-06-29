@@ -696,8 +696,13 @@ make install-deps
 make
 ```
 
-Now start ssh-server on each worker node
+Now start ssh-server on each worker node and master node
 
+```
+sudo service ssh start
+```
+
+The slurm cluster is now ready to launch Arkouda
 
 The Slurm Queue Manager is accessible via the familiar Jupyterhub interface:
 
