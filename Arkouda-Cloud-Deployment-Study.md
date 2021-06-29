@@ -696,7 +696,7 @@ make install-deps
 make
 ```
 
-Now start ssh-server on each worker node and master node
+Now start ssh-server on each worker node (this has to be done via work station CLI)
 
 ```
 sudo service ssh start
