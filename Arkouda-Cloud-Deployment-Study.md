@@ -502,6 +502,8 @@ In analogy to Arkouda-UDP-SSH-Spawner-k8s, h5ls inspection of a set of three hdf
 
 In addition, the Strings array generation performance for Arkouda-UDP-SSH Spawner has virtually the same poor performance as the Kubernetes variant. Consequently, it _appears_ the combination of the udp CHPL_COMM_SUBSTRATE and SSH Spawner is causing the poor performance of Strings generation as well as incorrect hdf5 read results, not deployment of Arkouda on Kubernetes.
 
+Additional testing w/ Arkuouda-UDP-SSH Spawner threw an HDF5 lib error 
+
 ## Arkouda on Slurm from Jupyterhub
 
 Another potential option for deploying and accessing Arkouda via Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
@@ -745,7 +747,6 @@ IF ```docker-compose stop``` is invoked, all containers and the corresponding do
 #### Bringing slurm-docker-compose Back Up
 
 When the sturm-docker-compose cluster is brought back up, either via ```docker-compose up -d``` (needed if cluster is stopped with ```docker-compose down```) or ```docker-compose start```, the ssh server needs to be started on each container via the workstation CLI.
-
 
 ### Arkouda on UDP-Slurm Test Results
 
