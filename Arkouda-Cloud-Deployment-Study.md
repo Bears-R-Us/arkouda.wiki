@@ -750,6 +750,6 @@ When the sturm-docker-compose cluster is brought back up, either via ```docker-c
 
 ### Arkouda on UDP-Slurm Test Results
 
-Initial functional testing shows that Arkouda on slurm-udp works well with the exception of generation of Strings objects, which is unacceptably slow. In addition, Strings generation hangs for Strings one million or above in size. However, unlike Arkouda on Kubernetes, array generation for hdf5 file reads works correctly.
+Initial functional testing shows that Arkouda on slurm-udp works well with the exception of generation of Strings objects, which is unacceptably slow. In addition, Strings generation hangs for Strings one million or above in size. However, array generation for hdf5 file reads works correctly because docker-compose-slurm features a shared directory accessible by all worker nodes.
 
 ![](https://user-images.githubusercontent.com/10785153/123663518-79364280-d804-11eb-8a07-f53722a75550.png)
