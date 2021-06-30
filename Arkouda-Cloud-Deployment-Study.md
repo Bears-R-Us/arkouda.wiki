@@ -470,7 +470,7 @@ As of 20210628, there are two issues with Arkouda deployed via UDP/SSH Spawner t
 
 ### Strings Generation
 
-Generating a [Strings](https://arkouda.readthedocs.io/en/latest/usage/strings.html?highlight=strings) object, which consists of two arrays: (1) bytes, a uint8 char array containing string char sequences separated by null uint8 characters and (2) offsets, which is an int array indicating where each string char sequence starts within the bytes array.
+Generating a [Strings](https://arkouda.readthedocs.io/en/latest/usage/strings.html?highlight=strings) object involves reading in two Chapel arrays as each Strings object consists of two arrays: (1) bytes, a uint8 char array containing string char sequences separated by null uint8 characters and (2) offsets, which is an int array indicating where each string char sequence starts within the bytes array.
 
 Generation of a 100000 size Strings object in a 3-node Arkouda-UDP-SSH Spawner-Kubernetes cluster takes approximately 2.5 minutes:
 
@@ -492,33 +492,33 @@ Using the native h5ls utility to inspect a set of three hdf5 files corresponding
 
 ![](https://user-images.githubusercontent.com/10785153/123135475-d8204400-d41f-11eb-8c67-845b15ec3424.png)
 
-Importantly, the same hdf5 read error is also observed in a three locale, bare-metal Arkouda-UDP-SSH Spawner cluster:
+Importantly, the same hdf5 read error is also observed in a three locale, bare-metal Arkouda-UDP-SSH Spawner cluster, so the observed read errors are not specific to a Kubernetes and/or Docker deployment:
 
 ![](https://user-images.githubusercontent.com/10785153/123132713-06e8eb00-d41d-11eb-969e-7ba341424902.png)
 
-In analogy to Arkouda-UDP-SSH-Spawner-k8s, h5ls inspection of a set of three hdf5 files corresponding to a ten-member int array shows all the data was written correctly to hdf5:
+Additional testing w/ Arkuouda-UDP-SSH Spawner threw an HDF5 lib error:
 
-![](https://user-images.githubusercontent.com/10785153/123135475-d8204400-d41f-11eb-8c67-845b15ec3424.png)
+![](https://user-images.githubusercontent.com/10785153/123820135-55d4cb80-d8c8-11eb-9b9b-b365a87e2059.png)
 
-In addition, the Strings array generation performance for Arkouda-UDP-SSH Spawner has virtually the same poor performance as the Kubernetes variant. Consequently, it _appears_ the combination of the udp CHPL_COMM_SUBSTRATE and SSH Spawner is causing the poor performance of Strings generation as well as incorrect hdf5 read results, not deployment of Arkouda on Kubernetes.
-
-Additional testing w/ Arkuouda-UDP-SSH Spawner threw an HDF5 lib error 
+As detailed in the Arkouda Cloud Study [issue](https://github.com/Bears-R-Us/arkouda/issues/770), it appears that multiple, distributed threads read each HDF5 file into Chapel. Consequently (confirmed by a core Chapel developer), the Chapel HDF5 read logic requires all files to be on shared, distributed file system in order to enable parallel reads across multiple locales.
 
 ## Arkouda on Slurm from Jupyterhub
 
-Another potential option for deploying and accessing Arkouda via Kubernetes is to deploy Arkouda on Slurm from a Jupyterhub instance. Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
+Another potential option for deploying and accessing Arkouda via Kubernetes is to deploy Arkouda on an external Slurm cluster from Jupyterhub on Kubernetes. 
+
+Specifically, there is a python project entitled [slurm-jupyter](https://slurm-jupyter.readthedocs.io/en/latest/running-a-server.html#running-slurm-jupyter) which enables access to a Slurm cluster via a Jupyter notebook environment. Included in slurm-jupyter is a Slurm job submission UI:
 
 ![](https://user-images.githubusercontent.com/10785153/123512630-7f86bc00-d656-11eb-8e62-f276b3001f00.png)
 
-A platform-agnostic means of deploying Arkouda on Slurm from Jupyterhub is to use the CHPL_COMM=gasnet, CHPL_COMM_SUBSTRATE=udp [orchestration approach](https://chapel-lang.org/docs/platforms/udp.html#using-udp-slurm).
+The slurm-jupyter kernel can be [integrated](https://jupyterhub.readthedocs.io/en/stable/reference/config-user-env.html) into Jupyterhub, the combination of which will enable launching Arkouda on an external Slurm cluster from Kubernetes.
 
 ### Deploying Arkouda to Slurm from Jupyterhub
 
-Deploying Arkouda to a Slurm cluster requires (1) installing Chapel and Arkouda dependent libraries on all worker nodes, (2) building Arkouda on a bare-metal or Docker image matching the worker nodes and (3) deploying the arkouda_server and arkouda_server_real binaries to all Slurm worker nodes
+Deploying Arkouda to a Slurm cluster requires (1) installing Chapel and Arkouda dependent libraries on all worker nodes OR a shared directory accessible by all worker nodes, (2) building Arkouda on a bare-metal or Docker image matching the worker nodes and (3) deploying the arkouda_server and arkouda_server_real binaries to all Slurm worker nodes OR a shared directory accessible by all worker nodes.
 
 #### Preparing the Slurm Worker Nodes
 
-All slurm worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
+All slurm worker nodes OR a shared directory accessible by all worker nodes must have Chapel, Arkouda, and all Arkouda dependencies following the [Chapel](https://github.com/Bears-R-Us/arkouda#prereq-linux-chapel) and [Arkouda](https://github.com/Bears-R-Us/arkouda#build-ak) build and installation instructions, respectively.
 
 As noted previously, to utilize the gasnet CHPL_COMM and udp CHPL_COMM_SUBSTRATE, the following env variables _must be set prior to building Chapel_:
 
