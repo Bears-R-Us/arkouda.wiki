@@ -51,7 +51,7 @@ Again, this will compile the tests under the `test/` directory, run the test, an
 
 ### Writing a Chapel test
 There are two main conventions for writing Chapel unit tests.
-1. Use the Chapel `UnitTest` module which gives you access to assertion procedures
+1. Use the Chapel `UnitTest` module which gives you access to assertion procedures [see UnitTest docs](https://chapel-lang.org/docs/modules/packages/UnitTest.html)
 2. Create your own output to be compared to a `.good` file
 
 Both methods of creating tests involve creating a `proc main() {...}` and calling your test.
