@@ -1,5 +1,5 @@
 ## Quick introduction
-Suffix Array is a sorted array of all suffixes of a string. This data structure is useful for certain string algorithms including [lossless data compression](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform) and [string sorting](https://en.wikipedia.org/wiki/Burstsort)
+A [Suffix Array](https://en.wikipedia.org/wiki/Suffix_array) is a sorted array of all suffixes of a string. This data structure is useful for certain string algorithms including [lossless data compression](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform) and [string sorting](https://en.wikipedia.org/wiki/Burstsort)
 
 ```
 Example:
@@ -21,7 +21,7 @@ The suffix array of string "banana$"  is the array of indices of sorted suffixes
     s[2]="nana$"
 so sa=[6,5,3,1,0,4,2]
 ```
-Arkouda has pull requests (See PR #865 and #627) which implement suffix arrays with [linear time construction](https://www.cs.helsinki.fi/u/tpkarkka/publications/jacm05-revised.pdf)
+Arkouda has pull requests (See PR [#865](https://github.com/Bears-R-Us/arkouda/pull/865) and [#627](https://github.com/Bears-R-Us/arkouda/pull/627/)) which implement suffix arrays with [linear time construction](https://www.cs.helsinki.fi/u/tpkarkka/publications/jacm05-revised.pdf)
 
 ## Suffix Array construction as an operation on Strings
 
