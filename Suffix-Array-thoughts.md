@@ -1,8 +1,9 @@
 ## Quick introduction
-Suffix Array is a sorted array of all suffixes of a string. This data structure is useful for string algorithms including [lossless data compression](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform) and [string sorting](https://en.wikipedia.org/wiki/Burstsort)
-Example
+Suffix Array is a sorted array of all suffixes of a string. This data structure is useful for certain string algorithms including [lossless data compression](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform) and [string sorting](https://en.wikipedia.org/wiki/Burstsort)
+
 ```
-Given a string "banana$", the suffixes are as follows.
+Example:
+Given a string "banana$", the suffixes are as follows
     s[0]="banana$"
     s[1]="anana$"
     s[2]="nana$"
@@ -10,7 +11,7 @@ Given a string "banana$", the suffixes are as follows.
     s[4]="na$"
     s[5]="a$"
     s[6]="$"
-The suffix array of string "banana$"  is the array of indices of sorted suffixes.
+The suffix array of string "banana$"  is the array of indices of sorted suffixes
     s[6]="$"
     s[5]="a$"
     s[3]="ana$"
