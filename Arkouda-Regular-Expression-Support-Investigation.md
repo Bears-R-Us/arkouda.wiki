@@ -1,0 +1,84 @@
+Notes/documentation of efforts for [Issue #894](https://github.com/Bears-R-Us/arkouda/issues/894): investigate parallel application of regex to ak.Strings arrays
+
+## Getting started with regexs in chapel:
+
+Set the environment variable `export CHPL_REGEXP` to `re2`
+```shell
+export CHPL_REGEXP=re2
+```
+navigate to where chapel is located and run `make`
+
+## Example program
+```C
+module RegexExample {
+  use IO;
+  use Regexp;
+
+  proc main () throws {
+    writeln("String Example:");
+    var strRegexp = compile("a+");
+    var practiceString: string = "aaaabaaaba";
+    for i in strRegexp.matches(practiceString) {
+      var match: reMatch = i[0];
+      if match {
+        writeln(match);
+        var offset: byteIndex = match.offset;
+        var size: int = match.size;
+
+        // two ways to access position of match using `this` or directly indexing with offsets and size
+        writeln(practiceString.this(match));
+        writeln(practiceString[offset..#size]);
+      }
+    }
+    writeln("End String Examples \n");
+
+    writeln("Bytes Example:");
+    var byteRegexp = compile(b"a+");
+    var practiceBytes: bytes = b"aaaabaaaba";
+    for i in byteRegexp.matches(practiceBytes) {
+      var match: reMatch = i[0];
+      if match {
+        writeln(match);
+        var offset: byteIndex = match.offset;
+        var size: int = match.size;
+
+        // two ways to access position of match using `this` or directly indexing with offsets and size
+        writeln(practiceBytes.this(match));
+        writeln(practiceBytes[offset..#size]);
+      }
+    }
+    writeln("End Bytes Examples");
+  }
+}
+```
+
+```shell
+$ chpl -o regex RegexExample.chpl
+$ ./regex
+String Example:
+(matched = true, offset = 0, size = 4)
+aaaa
+aaaa
+(matched = true, offset = 5, size = 3)
+aaa
+aaa
+(matched = true, offset = 9, size = 1)
+a
+a
+End String Examples
+
+Bytes Example:
+(matched = true, offset = 0, size = 4)
+aaaa
+aaaa
+(matched = true, offset = 5, size = 3)
+aaa
+aaa
+(matched = true, offset = 9, size = 1)
+a
+a
+End Bytes Examples
+```
+* Chapel documentation on regexp (built on googles re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
+* re2 PyPI wrapper: https://pypi.org/project/google-re2/
+
