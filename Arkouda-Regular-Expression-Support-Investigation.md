@@ -89,5 +89,5 @@ End Bytes Example
 ## Resources
 * Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
 * re2 PyPI wrapper: https://pypi.org/project/google-re2/
-* re2 is also in conda-forge: https://anaconda.org/conda-forge/re2
+* re2 conda-forge: https://anaconda.org/conda-forge/re2
 
