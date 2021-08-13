@@ -9,19 +9,9 @@ export CHPL_REGEXP=re2
 navigate to where chapel is located and run `make`
 
 ## Getting started with re2 in Python:
-install re2 python wrapper package with conda or pip
+install re2 python wrapper package with pip
 ```shell
-conda install re2
-```
-
-and install re2 by following instructions [here](https://github.com/google/re2/wiki/Install) or using `apt-get install libre2-dev`
-```shell
-git clone https://code.googlesource.com/re2
-cd re2
-make
-make test
-make install
-make testinstall
+pip install google-re2
 ```
 
 ## Example Chapel program
@@ -106,5 +96,4 @@ End Bytes Example
 * Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
 * re2 github: https://github.com/google/re2/
 * re2 PyPI wrapper: https://pypi.org/project/google-re2/
-* re2 conda-forge: https://anaconda.org/conda-forge/re2
 
