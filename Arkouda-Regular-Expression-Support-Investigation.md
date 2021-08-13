@@ -1,6 +1,6 @@
 Notes/documentation of efforts for [Issue #894](https://github.com/Bears-R-Us/arkouda/issues/894): investigate parallel application of regex to ak.Strings arrays
 
-## Getting started with regexs in chapel:
+## Getting started with re2 in Chapel:
 
 Set the environment variable `export CHPL_REGEXP` to `re2`
 ```shell
@@ -8,7 +8,23 @@ export CHPL_REGEXP=re2
 ```
 navigate to where chapel is located and run `make`
 
-## Example program
+## Getting started with re2 in Python:
+install re2 python wrapper package with conda or pip
+```shell
+conda install re2
+```
+
+and install re2 by following instructions [here](https://github.com/google/re2/wiki/Install) or using `apt-get install libre2-dev`
+```shell
+git clone https://code.googlesource.com/re2
+cd re2
+make
+make test
+make install
+make testinstall
+```
+
+## Example Chapel program
 ```C
 module RegexExample {
   use IO;
@@ -25,7 +41,7 @@ module RegexExample {
         var offset: byteIndex = match.offset;
         var size: int = match.size;
 
-        // two ways to access position of match using `this` or directly indexing with offsets and size
+        // two ways to access match: using `this` or directly indexing with offsets and size
         writeln(practiceString.this(match));
         writeln(practiceString[offset..#size]);
       }
@@ -42,7 +58,7 @@ module RegexExample {
         var offset: byteIndex = match.offset;
         var size: int = match.size;
 
-        // two ways to access position of match using `this` or directly indexing with offsets and size
+        // two ways to access match: using `this` or directly indexing with offsets and size
         writeln(practiceBytes.this(match));
         writeln(practiceBytes[offset..#size]);
       }
@@ -81,13 +97,14 @@ End Bytes Example
 ```
 
 ## Initial Approach Idea
-* Have users build an `re2` regex in python (make re2 a dependency) and send that over as JSON to rebuild as chapel `re2`
+* Have users build an `re2` regex in python (make re2 a dependency) and send that over as JSON to reconstruct `re2` regex on the chapel side
 * Apply search/match against each string in a segstring object in a data parallel fashion
-* Return either position (offset and size) or value (as SegString) of matches
+* Return position (offset and size) and/or value (as SegString) of matches
 
 
 ## Resources
 * Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
+* re2 github: https://github.com/google/re2/
 * re2 PyPI wrapper: https://pypi.org/project/google-re2/
 * re2 conda-forge: https://anaconda.org/conda-forge/re2
 
