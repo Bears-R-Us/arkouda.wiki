@@ -30,7 +30,7 @@ module RegexExample {
         writeln(practiceString[offset..#size]);
       }
     }
-    writeln("End String Examples \n");
+    writeln("End String Example \n");
 
     writeln("Bytes Example:");
     var byteRegexp = compile(b"a+");
@@ -47,7 +47,7 @@ module RegexExample {
         writeln(practiceBytes[offset..#size]);
       }
     }
-    writeln("End Bytes Examples");
+    writeln("End Bytes Example");
   }
 }
 ```
@@ -65,7 +65,7 @@ aaa
 (matched = true, offset = 9, size = 1)
 a
 a
-End String Examples
+End String Example
 
 Bytes Example:
 (matched = true, offset = 0, size = 4)
@@ -77,16 +77,17 @@ aaa
 (matched = true, offset = 9, size = 1)
 a
 a
-End Bytes Examples
+End Bytes Example
 ```
 
 ## Initial Approach Idea
-* Have users build an `re2` regex in python and send that over as JSON to rebuild as chapel `re2`
+* Have users build an `re2` regex in python (make re2 a dependency) and send that over as JSON to rebuild as chapel `re2`
 * Apply search/match against each string in a segstring object in a data parallel fashion
 * Return either position (offset and size) or value (as SegString) of matches
 
 
 ## Resources
-* Chapel documentation on regexp (built on googles re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
+* Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
 * re2 PyPI wrapper: https://pypi.org/project/google-re2/
+* re2 is also in conda-forge: https://anaconda.org/conda-forge/re2
 
