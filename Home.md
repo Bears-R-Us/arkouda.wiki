@@ -5,3 +5,5 @@ Welcome to the arkouda wiki!
 [Arkouda Cloud Deployment Study](https://github.com/mhmerrill/arkouda/wiki/Arkouda-Cloud-Deployment-Study)
 
 [String pdarrays in Symbol Table design discussion/notes](https://github.com/mhmerrill/arkouda/wiki/String-pdarrays-in-Symbol-Table-Design-Discussion---Notes)
+
+[Unit testing client & server in Arkouda](https://github.com/Bears-R-Us/arkouda/wiki/Unit-Testing)
