@@ -49,6 +49,13 @@ start_test test
 ```
 Again, this will compile the tests under the `test/` directory, run the test, and compare the output to the `*Test.good` files which contain the expected output of the test.  If you are making a new test file you should also make a `.good` file to accompany it.  It may be blank (sometimes no news is good news ;) or contain some type of expected output from your test.
 
+This runs test in a serial fashion, we have added a simple wrapper script which runs separate `start_test` processes in parallel. The wrapper is located in `util/test/parallel_start_test.py`, you can invoke the help message to see various usage
+```
+python3 util/test/parallel_start_test.py --help
+```
+
+The `start_test` utility has a number of supplemental files beyond the `.good` files which govern the execution of Chapel-side tests as well as a number of environment variables.  These are outlined in Chapel's `sub_test.py` source code; see [here](https://github.com/chapel-lang/chapel/blob/c28d2b680f200688f85b6ef2d5822886e7452529/util/test/sub_test.py#L28)
+
 ### Writing a Chapel test
 There are two main conventions for writing Chapel unit tests.
 1. Use the Chapel `UnitTest` module which gives you access to assertion procedures [see UnitTest docs](https://chapel-lang.org/docs/modules/packages/UnitTest.html)
