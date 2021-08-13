@@ -79,6 +79,14 @@ a
 a
 End Bytes Examples
 ```
+
+## Initial Approach Idea
+* Have users build an `re2` regex in python and send that over as JSON to rebuild as chapel `re2`
+* Apply search/match against each string in a segstring object in a data parallel fashion
+* Return either position (offset and size) or value (as SegString) of matches
+
+
+## Resources
 * Chapel documentation on regexp (built on googles re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
 * re2 PyPI wrapper: https://pypi.org/project/google-re2/
 
