@@ -3,6 +3,7 @@ Welcome to the arkouda wiki!
 ## Design related pages
 * [Wrapper design discussion](https://github.com/mhmerrill/arkouda/wiki/Wrappers:-an-example-of-complex-objects)
 * [String pdarrays in Symbol Table design discussion/notes](https://github.com/mhmerrill/arkouda/wiki/String-pdarrays-in-Symbol-Table-Design-Discussion---Notes)
+* [SegStrings as single SymEntry?](https://github.com/Bears-R-Us/arkouda/wiki/SegStringSymEntry-to-encapsulate-Strings-as-single-entity)
 * [File I/O abstraction notes](https://github.com/Bears-R-Us/arkouda/wiki/File-I-O-Abstraction-Design-Thoughts)
 
 ## Deployment related pages
