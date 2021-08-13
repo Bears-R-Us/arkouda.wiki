@@ -54,7 +54,7 @@ This runs test in a serial fashion, we have added a simple wrapper script which 
 python3 util/test/parallel_start_test.py --help
 ```
 
-The `start_test` utility has a number of supplemental files beyond the `.good` files which govern the execution of Chapel-side tests as well as a number of environment variables.  These are outlined in Chapel's `sub_test.py` source code; see [here](https://github.com/chapel-lang/chapel/blob/c28d2b680f200688f85b6ef2d5822886e7452529/util/test/sub_test.py#L28)
+The `start_test` utility has a number of supplemental files beyond the `.good` files which govern the execution of Chapel-side tests as well as a number of environment variables.  These are outlined in Chapel's `sub_test.py` source code; see [chapel-lang/chapel/util/test/sub_test.py](https://github.com/chapel-lang/chapel/blob/c28d2b680f200688f85b6ef2d5822886e7452529/util/test/sub_test.py#L28). One example is that you may want to set a specific logging level for a specific unit test which is normally passed as a command line option to the `arkouda_server`.  Here we would use a `TestFileName.execopts` file containing the additional command line options we'd like to pass for running all tests in that corresponding test file.
 
 ### Writing a Chapel test
 There are two main conventions for writing Chapel unit tests.
