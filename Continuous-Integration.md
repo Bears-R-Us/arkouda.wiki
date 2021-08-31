@@ -20,7 +20,7 @@ Arkouda has a number of checks/jobs which will be run as part of the CI workflow
 * Chapel-based server code will be built
 * Chapel-based unit tests will be compiled, run, and expected output assessed
 * Python based tests (both unit & functional end-to-end tests) will be run
-* `mypy` type checking will be performed on the python client code
+* `mypy` type checking will be performed on the python client code (You can run this yourself via `make mypy`)
 * Documentation will be built
 * Very rudimentary _linting_ will check the Chapel source code for tabs
 
