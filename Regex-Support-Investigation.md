@@ -8,12 +8,6 @@ export CHPL_REGEXP=re2
 ```
 navigate to where chapel is located and run `make`
 
-## Getting started with re2 in Python:
-install re2 python wrapper package with pip
-```shell
-pip install google-re2
-```
-
 ## Example Chapel program
 ```C
 module RegexExample {
