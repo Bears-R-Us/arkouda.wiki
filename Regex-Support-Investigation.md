@@ -2,9 +2,9 @@ Notes/documentation of efforts for [Issue #894](https://github.com/Bears-R-Us/ar
 
 ## Getting started with re2 in Chapel:
 
-Set the environment variable `export CHPL_REGEXP` to `re2`
+Set the environment variable `export CHPL_RE2` to `bundled`
 ```shell
-export CHPL_REGEXP=re2
+export CHPL_RE2=bundled
 ```
 navigate to where chapel is located and run `make`
 
@@ -12,14 +12,14 @@ navigate to where chapel is located and run `make`
 ```C
 module RegexExample {
   use IO;
-  use Regexp;
+  use Regex;
 
   proc main () throws {
     writeln("String Example:");
-    var strRegexp = compile("a+");
+    var strRegex = compile("a+");
     var practiceString: string = "aaaabaaaba";
-    for i in strRegexp.matches(practiceString) {
-      var match: reMatch = i[0];
+    for i in strRegex.matches(practiceString) {
+      var match: regexMatch = i[0];
       if match {
         writeln(match);
         var offset: byteIndex = match.offset;
@@ -33,10 +33,10 @@ module RegexExample {
     writeln("End String Example \n");
 
     writeln("Bytes Example:");
-    var byteRegexp = compile(b"a+");
+    var byteRegex = compile(b"a+");
     var practiceBytes: bytes = b"aaaabaaaba";
-    for i in byteRegexp.matches(practiceBytes) {
-      var match: reMatch = i[0];
+    for i in byteRegex.matches(practiceBytes) {
+      var match: regexMatch = i[0];
       if match {
         writeln(match);
         var offset: byteIndex = match.offset;
@@ -81,13 +81,12 @@ End Bytes Example
 ```
 
 ## Initial Approach Idea
-* Have users build an `re2` regex in python (make re2 a dependency) and send that over as JSON to reconstruct `re2` regex on the chapel side
+* Have users build a valid `re2` regex in python and send that over as JSON to reconstruct `re2` regex on the chapel side
 * Apply search/match against each string in a segstring object in a data parallel fashion
 * Return position (offset and size) and/or value (as SegString) of matches
 
 
 ## Resources
-* Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regexp.html
+* Chapel documentation on regexp (built on google-re2): https://chapel-lang.org/docs/modules/standard/Regex.html
 * re2 github: https://github.com/google/re2/
-* re2 PyPI wrapper: https://pypi.org/project/google-re2/
 
