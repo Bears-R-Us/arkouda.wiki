@@ -24,6 +24,16 @@ pytest
 ### make test
 The target for `make test` is linked to `make test-python` and executes `python3 -m pytest -c pytest.ini` along with any options included in `$ARKOUDA_PYTEST_OPTIONS`.
 
+### Run a test manually
+To run tests in a test class or even a single test within a test class you can invoke `pytest` directly.  Here are a few examples
+```
+# Run all tests in the CategoricalTest class (-v will print out the test name)
+python3 -m pytest tests/categorical_test.py::CategoricalTest -v
+
+# Run a single test from CategoricalTest named foo_test
+python3 -m pytest tests/categorical_test.py::CategoricalTest::foo_test
+```
+
 ### Pytest vs. Python unittest
 In the tests directory python test files you'll notice there is a bit of a mis-match between pure pytest and python's `unittest`.  In short this is where we're at in the evolution of arkouda testing.  At some point you may see a migration away from python `unittest` towards pytest and fixture based design, but pytest includes general support for working with and running unittest.
 
