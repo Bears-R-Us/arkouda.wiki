@@ -10,7 +10,7 @@ Invoking the various test components can be a little tricky so this wiki entry i
 This is probably the easiest segment by far to read, write, and run tests.  We use the `pytest` testing framework to run tests located in `${ARKOUDA_HOME}/tests` (note the plural).
 
 To run the tests you have two options
-```
+```bash
 # Option 1
 make test
 
@@ -26,7 +26,7 @@ The target for `make test` is linked to `make test-python` and executes `python3
 
 ### Run a test manually
 To run tests in a test class or even a single test within a test class you can invoke `pytest` directly.  Here are a few examples
-```
+```bash
 # Run all tests in the CategoricalTest class (-v will print out the test name)
 python3 -m pytest tests/categorical_test.py::CategoricalTest -v
 
@@ -54,13 +54,13 @@ Chapel based unit tests currently exist at location `${ARKOUDA_HOME}/test` (sing
 The `start_test` utility is included in your build/install of Chapel under `${CHPL_HOME}/util/start_test`.  This is the Chapel test harness for compiling, running, and comparing test output for Chapel-based unit tests; make sure it is included on your PATH variable via `which start_test` on most *nix based systems.
 
 To run the Chapel-based unit tests
-```
+```bash
 start_test test
 ```
 Again, this will compile the tests under the `test/` directory, run the test, and compare the output to the `*Test.good` files which contain the expected output of the test.  If you are making a new test file you should also make a `.good` file to accompany it.  It may be blank (sometimes no news is good news ;) or contain some type of expected output from your test.
 
 This runs test in a serial fashion, we have added a simple wrapper script which runs separate `start_test` processes in parallel. The wrapper is located in `util/test/parallel_start_test.py`, you can invoke the help message to see various usage
-```
+```bash
 python3 util/test/parallel_start_test.py --help
 ```
 
@@ -81,7 +81,7 @@ As stated previously you can have your test generate output to stdout and compar
 
 #### Example
 You can combine both styles, this should give you a rough example of the basic usage, consider file named `ExampleTest.chpl`
-```
+```chapel
 use UnitTest;
 use TestBase;
 use IO;
