@@ -13,3 +13,4 @@ Welcome to the arkouda wiki!
 ## Development & Testing pages
 * [Unit testing client & server in Arkouda](https://github.com/Bears-R-Us/arkouda/wiki/Unit-Testing)
 * [Continuous Integration](https://github.com/Bears-R-Us/arkouda/wiki/Continuous-Integration)
+* [How-To Articles](https://github.com/Bears-R-Us/arkouda/wiki/Development---HOW-TO)
