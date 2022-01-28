@@ -1,4 +1,4 @@
-# PENDING Issued #1049, PR#1052
+# PENDING Issue #1049, PR#1052
 
 ## Goal
 This article will walk through the basic steps of adding a new `client <---> server` command and message response to Arkouda.  At its conclusion you should have a general idea of how to add new server functionality and wire its invocation into the python client.
