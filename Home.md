@@ -11,6 +11,7 @@ Welcome to the arkouda wiki!
 * [Arkouda Cloud Deployment Study](https://github.com/mhmerrill/arkouda/wiki/Arkouda-Cloud-Deployment-Study)
 
 ## Development & Testing pages
+* [Release Process](https://github.com/Bears-R-Us/arkouda/wiki/Release-Process)
 * [Unit testing client & server in Arkouda](https://github.com/Bears-R-Us/arkouda/wiki/Unit-Testing)
 * [Continuous Integration](https://github.com/Bears-R-Us/arkouda/wiki/Continuous-Integration)
 * [How-To Articles](https://github.com/Bears-R-Us/arkouda/wiki/Development---HOW-TO)
