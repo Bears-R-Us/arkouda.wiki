@@ -19,7 +19,7 @@ pytest
 ```
 
 ### How it works
-`pytest` is configured by the `pytest.ini` file in the root of `${ARKOUDA_HOME}`.  You can look at this file to see which tests are configured.  They python unit & end-to-end tests are located in the `tests` directory.
+`pytest` is configured by the `pytest.ini` file in the root of `${ARKOUDA_HOME}`.  You can look at this file to see which tests are configured.  The python unit & end-to-end tests are located in the `tests` directory.
 
 ### make test
 The target for `make test` is linked to `make test-python` and executes `python3 -m pytest -c pytest.ini` along with any options included in `$ARKOUDA_PYTEST_OPTIONS`.
