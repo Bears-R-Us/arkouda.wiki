@@ -2,7 +2,7 @@
 _Our release process is continually evolving._  When a general consensus forms around cutting a new release a developer should follow these general steps.
 
 ## Step-by-step instructions
-0. Gain consensus from the core development team and confirm the current HEAD of the `master`|`main` branch builds and passes all tests on the continuous integration workflow (we use Github's built in Actions Workflows for this).
+0. Gain consensus from the core development team and confirm the current HEAD of the `master`|`main` branch builds and passes all tests on the continuous integration workflow (we use Github's built in Actions Workflows for this). It's a good idea to verify they pass with multi-locale, runtime checks, and multidimensional enabled.
 1. Navigate to the `releases` page in the Arkouda project ([Direct Link](https://github.com/Bears-R-Us/arkouda/releases)).  You can navigate to it from the `Code` tab of the Arkouda project and locating the `Releases` section on the right and side of the page.
 2. Click the `Draft a new release` button which will bring you to a new page.
 3. Select the `Choose a tag` drop down button and in the text input box add the new version number.  This tag will be _auto-created_ on the final step when we _Publish_ the release.
@@ -11,6 +11,7 @@ _Our release process is continually evolving._  When a general consensus forms a
 4. After inputting the new tag string, you can click the button underneath the text input box `+ Create new tag:<your tag> on publish`. You will see an informational note appear under the tag section with the text: _"Excellent! This tag will be created from the target when you publish this release."_
 5. Add a `Release Title` in the appropriate text box. If the team has not decided on a specific title, it's fine to use the tag name.
 6. In the larger `Describe the release` text box you should add the release notes.  Ideally they should be split into the following. NOTE: We will go into more detail on how to generate the release notes in the next section.
+  - Bug Fixes
   - Major changes
   - Minor changes
   - Auto-generated release notes
@@ -31,12 +32,12 @@ We are going to assume you have named the Bears-R-Us remote `upstream` in the fo
 4. Alternatively you can use the graphical `gitk` utility to view the history.
 5. We have been pushing developers to include the Issue number in their commits which makes it easy to see which issues are associated with the new release. If this is not listed, you should be able to retrieve the pull request number associated with the merged commit(s). You will need to use the Github web interface to find the associated PR and check its description to find any associated issue numbers.  **You should strive to link ALL related issues and/or PRs in the release notes**.  Github generally automates the hyperlink creation using defined patterns like `#1234`.
 6.  Once you have the Issue & PR numbers, you will need to determine what is considered _Major_ and _Minor_ with respect to new functionality. A reasonable guideline for considering changes
+  - Bug Fixes
   - Major
     - New features (user facing)
     - Substantial, internal design changes for developers
     - Substantial performance improvement
     - Deprecation of an old feature
-    - Bug fixes
   - Minor
     - Smaller performance improvements
     - Internal changes with no real user-facing impact
